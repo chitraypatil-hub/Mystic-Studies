@@ -100,3 +100,12 @@ test("the app icon opens the theme picker and studio panels have responsive spac
     assert.match(stylesheet, /\.aethra-studio-app-page \.aethra-studio-dock \{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
     assert.match(stylesheet, /max-width:1180px[^}]*repeat\(2,minmax\(0,1fr\)\)/s);
 });
+
+test("Creator Mode shows the local start command and asks AETHRA for setup steps", () => {
+    assert.ok(html.includes('id="aethraCreatorAskLocalSetup"'));
+    assert.ok(html.includes('href="http://localhost:4173/"'));
+    assert.ok(html.includes("<code>npm start</code>"));
+    assert.match(appScript, /aethraCreatorAskLocalSetup/);
+    assert.match(appScript, /http:\/\/localhost:4173/);
+    assert.match(stylesheet, /\.aethra-local-source-files label \{[^}]*word-break:normal/);
+});

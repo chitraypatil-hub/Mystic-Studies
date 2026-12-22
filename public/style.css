@@ -3909,6 +3909,14 @@ body.media-viewer-open { overflow:hidden; }
 .sidebar-theme-menu .custom-theme-toggle { width:100%; padding:8px; }
 .sidebar-theme-menu .custom-theme-controls { color:var(--light-text); }
 .account-menu .account-theme-panel { display:none!important; }
+.aethra-local-source-files { box-sizing:border-box; width:100%; min-width:0; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); align-items:start; }
+.aethra-local-source-files label { display:grid; grid-template-columns:16px minmax(0,1fr); align-items:start; min-width:0; line-height:1.35; overflow-wrap:normal; word-break:normal; }
+.aethra-local-source-files label input { width:14px; height:14px; }
+.aethra-local-server-guide { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; border:1px solid rgba(255,177,153,.2); border-radius:9px; padding:9px 10px; color:#ecd9d2; background:rgba(41,24,32,.72); font-size:11px; }
+.aethra-local-server-guide > div { display:flex; align-items:center; gap:8px; }
+.aethra-local-server-guide code { border:1px solid rgba(255,190,116,.27); border-radius:6px; padding:4px 8px; color:#ffe0b2; background:#100c12; font:700 12px ui-monospace,Consolas,monospace; }
+.aethra-local-server-guide a { color:#d7c3ff; text-decoration:underline; text-underline-offset:2px; }
+.aethra-local-server-guide button { min-height:32px; border:1px solid rgba(174,119,255,.4); border-radius:7px; padding:0 10px; color:#fff; background:rgba(91,54,137,.48); cursor:pointer; font-size:10px; font-weight:750; }
 
 /* Give each editor area room and keep the four work panels in one dock row. */
 .aethra-studio-app-page.active-page { min-width:0; min-height:0; height:100%; overflow:hidden; }

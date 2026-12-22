@@ -925,6 +925,12 @@ if (!isLocalCompanionPage()) {
     if (aethraCreatorPairButton) aethraCreatorPairButton.disabled = true;
     setLocalCompanionStatus("Source edits are available only from the local app at http://localhost:4173.", true);
 }
+document.getElementById("aethraCreatorAskLocalSetup")?.addEventListener("click", () => {
+    if (!aethraCreatorInput) return;
+    aethraCreatorInput.value = "Explain how to run this project's local app on Windows. Give the exact PowerShell command (npm start), where to run it (the project root), the direct link http://localhost:4173/, and how to stop it. Explain that http://127.0.0.1:5500 is only the separate Live Server preview and does not enable Creator Mode source editing. Do not prepare a patch for this question.";
+    aethraCreatorInput.focus();
+    document.getElementById("aethraCreatorSend")?.click();
+});
 document.querySelectorAll("[data-creator-action]").forEach((button) => {
     button.addEventListener("click", () => {
         if (!aethraCreatorInput) return;
