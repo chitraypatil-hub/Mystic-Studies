@@ -1,0 +1,59 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || (root.child('users').child(auth.uid).child('status').val() === 'approved' && query.orderByChild === 'status' && query.equalTo === 'approved'))",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('roles').child(auth.uid).val() === 'admin')",
+        ".write": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || (auth.uid === $uid && newData.child('role').val() === 'member' && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending')))"
+      }
+    },
+    "roles": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('roles').child(auth.uid).val() === 'admin')",
+        ".write": "auth != null && root.child('roles').child(auth.uid).val() === 'admin'"
+      }
+    },
+    "announcements": {
+      ".read": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+      "$announcementId": {
+        ".write": "auth != null && root.child('roles').child(auth.uid).val() === 'admin'"
+      }
+    },
+    "chatLocations": {
+      ".read": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+      "$locationId": {
+        ".write": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved') && ((!data.exists() && newData.child('senderId').val() === auth.uid) || data.child('senderId').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['senderId', 'senderName', 'kind', 'latitude', 'longitude', 'updatedAt']) && newData.child('senderId').val() === auth.uid && newData.child('senderName').isString() && newData.child('senderName').val() === root.child('users').child(auth.uid).child('name').val() && (newData.child('kind').val() === 'current' || newData.child('kind').val() === 'live') && newData.child('latitude').isNumber() && newData.child('latitude').val() >= -90 && newData.child('latitude').val() <= 90 && newData.child('longitude').isNumber() && newData.child('longitude').val() >= -180 && newData.child('longitude').val() <= 180 && newData.child('updatedAt').isNumber() && (newData.child('kind').val() !== 'live' || newData.child('active').isBoolean())"
+      }
+    },
+    "messages": {
+      ".read": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+      "$messageId": {
+        ".write": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved') && ((!data.exists() && newData.child('senderId').val() === auth.uid) || (data.child('senderId').val() === auth.uid && (!newData.exists() || newData.child('senderId').val() === auth.uid)))"
+      }
+    },
+    "messageUserState": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('roles').child(auth.uid).val() === 'admin')",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles').child(auth.uid).val() === 'admin')"
+      }
+    },
+    "aethraChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "messageReactions": {
+      ".read": "auth != null && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
+      "$messageId": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && (root.child('roles').child(auth.uid).val() === 'admin' || root.child('users').child(auth.uid).child('status').val() === 'approved')"
+        }
+      }
+    }
+  }
+}

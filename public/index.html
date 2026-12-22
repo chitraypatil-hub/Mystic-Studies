@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="./icons/mystic-official-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#160b10">
+
+    <!-- Makes the app responsive on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mystic Studies</title>
+
+    <!-- Main CSS file -->
+    <link rel="stylesheet" href="./style.css?v=44">
+
+</head>
+
+<body>
+
+    <section id="loadingScreen" class="screen active" aria-label="Loading Mystic Studies">
+        <div class="fire-bg" aria-hidden="true"><span class="fire-wave fire-wave-1"></span><span class="fire-wave fire-wave-2"></span><span class="fire-wave fire-wave-3"></span><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i></div>
+        <div class="loading-brand">
+            <h1>MYSTIC STUDIES</h1>
+            <p>LEARN &middot; DISCUSS &middot; GROW</p>
+            <div class="loading-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </section>
+
+    <section id="welcomeScreen" class="screen active" aria-label="Mystic Studies welcome">
+        <div class="fire-bg" aria-hidden="true"><span class="fire-wave fire-wave-1"></span><span class="fire-wave fire-wave-2"></span><span class="fire-wave fire-wave-3"></span><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i></div>
+        <div class="welcome-content">
+            <p class="welcome-kicker">A place to learn, discuss, and grow</p>
+            <h1>MYSTIC STUDIES</h1>
+            <p class="welcome-subtitle">WELCOME TO THE REALM<br>OF KNOWLEDGE &amp; POWER</p>
+            <div class="welcome-divider" aria-hidden="true">✦ ━━━━━ ✦</div>
+            <div class="welcome-actions">
+                <button id="enterMysticButton" class="welcome-enter" type="button">LOG IN</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         LOGIN SCREEN
+    ========================== -->
+    <section id="loginScreen" class="screen">
+        <div class="fire-bg" aria-hidden="true"><span class="fire-wave fire-wave-1"></span><span class="fire-wave fire-wave-2"></span><span class="fire-wave fire-wave-3"></span><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i></div>
+
+        <div class="login-card">
+
+            <button id="backToWelcomeButton" class="auth-back" type="button" aria-label="Back to welcome page">← Welcome</button>
+
+            <div class="app-logo">
+                <img src="./icons/mystic-official-512.png" alt="Mystic Studies emblem">
+            </div>
+
+            <h1 id="authTitle">MYSTIC STUDIES</h1>
+
+            <p class="subtitle">
+                Learn • Discuss • Grow Together
+            </p>
+
+            <div class="auth-workspace" id="authWorkspace">
+                <div class="auth-tabs" role="tablist" aria-label="Login or request access">
+                    <button type="button" id="loginTabButton" class="auth-tab is-active" role="tab" aria-selected="true" aria-controls="loginPanel">Login</button>
+                    <button type="button" id="signupTabButton" class="auth-tab" role="tab" aria-selected="false" aria-controls="loginPanel">Request Access</button>
+                </div>
+
+            <div class="login-form" id="loginPanel" role="tabpanel">
+                <!-- Email: used for both login and registration -->
+                <input
+                    type="email"
+                    id="emailInput"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                    required
+                >
+
+                <!-- Each member creates their own personal password -->
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Your personal account password"
+                    minlength="6"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <!-- These fields appear in registration mode -->
+                <div id="signupExtraFields" hidden>
+                    <input
+                        type="text"
+                        id="fullNameInput"
+                        placeholder="Your Full Name (Required)"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="ageInput"
+                        placeholder="Your Age (Required)"
+                        min="1"
+                        max="120"
+                        step="1"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="groupPasswordInput"
+                        placeholder="Group Password"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <!-- Login button -->
+                <button type="button" id="loginButton">
+                    LOGIN
+                </button>
+                <button type="button" id="forgotPasswordButton" class="auth-link-button">
+                    Forgot password?
+                </button>
+
+                <!-- Registration button -->
+                <button type="button" id="signupButton" class="secondary-button" hidden>
+                    SUBMIT REQUEST
+                </button>
+
+            </div>
+            </div>
+
+            <section id="passwordRecoveryPanel" class="auth-recovery-panel" aria-labelledby="passwordRecoveryTitle" hidden>
+                <button type="button" id="backToLoginFromRecovery" class="auth-link-button auth-recovery-back">← Back to login</button>
+                <h2 id="passwordRecoveryTitle">Recover your account</h2>
+                <p>Enter the email address for your account. Firebase will email a secure link so you can choose a new password.</p>
+                <input type="email" id="recoveryEmailInput" placeholder="Email Address" autocomplete="email" required>
+                <button type="button" id="sendPasswordResetButton" class="primary-button">EMAIL RESET LINK</button>
+                <p id="passwordRecoveryStatus" class="password-recovery-status" role="status" aria-live="polite"></p>
+            </section>
+
+        </div>
+
+        <div id="authNoticeOverlay" class="auth-notice-backdrop" hidden>
+            <section class="auth-notice-card" role="dialog" aria-modal="true" aria-labelledby="authNoticeTitle" aria-describedby="authNoticeMessage">
+                <h2 id="authNoticeTitle">Check your email</h2>
+                <p id="authNoticeMessage"></p>
+                <div class="auth-notice-actions">
+                    <button type="button" id="authNoticeAction" class="secondary-button" hidden></button>
+                    <button type="button" id="authNoticeClose" class="primary-button">GOT IT</button>
+                </div>
+            </section>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MAIN APP
+    ========================== -->
+    <main id="appScreen" class="screen">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+        <div class="mobile-account-bar">
+            <img class="mobile-brand-icon" src="./icons/mystic-official-192.png" alt="">
+            <span class="mobile-app-name">MYSTIC STUDIES</span>
+            <button class="user-avatar account-menu-trigger" type="button" aria-label="Open account menu" aria-expanded="false">B</button>
+            <div class="account-menu" hidden>
+                <strong class="account-menu-name">Account</strong>
+                <section class="account-theme-panel" aria-label="Theme picker">
+                    <strong class="theme-panel-title">Theme</strong>
+                    <div class="theme-preset-grid">
+                        <button type="button" data-theme-choice="phoenix">Phoenix</button>
+                        <button type="button" data-theme-choice="abyss">Abyss</button>
+                        <button type="button" data-theme-choice="light-blue">Light Blue</button>
+                        <button type="button" data-theme-choice="dark">Dark</button>
+                        <button type="button" data-theme-choice="light">Light</button>
+                        <button type="button" data-theme-choice="system">System</button>
+                    </div>
+                    <button type="button" class="custom-theme-toggle" data-theme-choice="custom">Custom color</button>
+                    <div class="custom-theme-controls" hidden>
+                        <label class="custom-color-row">Choose any color<input type="color" data-custom-hue value="#bc2f35" aria-label="Choose a theme color"></label>
+                        <label class="shade-row">Shade<input type="range" data-custom-shade min="0" max="100" value="70" aria-label="Choose lightest to darkest shade"></label>
+                        <div class="shade-endpoints"><span>Lightest</span><span>Darkest</span></div>
+                        <div class="theme-swatch-matrix" aria-label="Color swatches from lightest to darkest"></div>
+                    </div>
+                </section>
+                <button type="button" data-page="settingsPage">⚙️ Settings</button>
+                <button type="button" class="sign-out-button">Sign out</button>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="small-logo">
+                    <img src="./icons/mystic-official-192.png" alt="" aria-hidden="true">
+                </div>
+
+                <div>
+                    <h2>MYSTIC</h2>
+                    <span>STUDIES</span>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="navigation">
+
+                <button class="nav-button active-nav" data-page="homePage" data-tooltip="Home" aria-label="Home">
+                    🏠 <span>Home</span>
+                </button>
+
+                <button class="nav-button" data-page="chatPage" data-tooltip="Chat" aria-label="Chat">
+                    💬 <span>Chat</span>
+                </button>
+
+                <button class="nav-button" data-page="votingPage" data-tooltip="Voting" aria-label="Voting">
+                    🗳️ <span>Voting</span>
+                </button>
+
+                <button class="nav-button" data-page="membersPage" data-tooltip="Members" aria-label="Members">
+                    <span class="members-icon-frame members-tab-icon" aria-hidden="true"><img src="./assets/group-members-icon.jpeg" alt=""></span> <span>Members</span>
+                </button>
+
+                <button class="nav-button" data-page="gamesPage" data-tooltip="Games" aria-label="Games">
+                    🎮 <span>Games</span>
+                </button>
+
+                <button class="nav-button" data-page="aethraPage" data-tooltip="AETHRA AI" aria-label="AETHRA AI">
+                    ✨ <span>AETHRA AI</span>
+                </button>
+
+                <button class="nav-button" data-page="aethraPage" data-open-creator-hub="true" data-admin-studio="true" data-tooltip="AETHRA Creator Hub" aria-label="AETHRA Creator Hub" hidden>
+                    <img class="app-nav-image-icon" src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true"> <span>Creator Hub</span>
+                </button>
+                <button class="nav-button" data-page="studioPage" data-studio-mode="Game Studio" data-admin-studio="true" data-tooltip="AETHRA Game Studio" aria-label="AETHRA Game Studio" hidden>
+                    <span class="app-nav-system-icon" aria-hidden="true">🎮</span> <span>Game Studio</span>
+                </button>
+                <button class="nav-button" data-page="studioPage" data-studio-mode="Anime Studio" data-admin-studio="true" data-tooltip="AETHRA Anime Studio" aria-label="AETHRA Anime Studio" hidden>
+                    <span class="app-nav-system-icon app-nav-anime-icon" aria-hidden="true">✦</span> <span>Anime Studio</span>
+                </button>
+                <button class="nav-button" data-page="settingsPage" data-tooltip="Settings" aria-label="Settings">
+                    ⚙️ <span>Settings</span>
+                </button>
+
+            </nav>
+
+
+            <!-- USER SECTION -->
+
+            <div class="user-section">
+
+                <button class="user-avatar account-menu-trigger" type="button" aria-label="Open account menu" aria-expanded="false">
+                    B
+                </button>
+
+                <div class="user-info">
+
+                    <strong>BHOOPENDRA</strong>
+
+                    <span>Administrator</span>
+
+                </div>
+
+                <div class="account-menu" hidden>
+                    <strong class="account-menu-name">Account</strong>
+                    <section class="account-theme-panel" aria-label="Theme picker">
+                        <strong class="theme-panel-title">Theme</strong>
+                        <div class="theme-preset-grid">
+                            <button type="button" data-theme-choice="phoenix">Phoenix</button>
+                            <button type="button" data-theme-choice="abyss">Abyss</button>
+                            <button type="button" data-theme-choice="light-blue">Light Blue</button>
+                            <button type="button" data-theme-choice="dark">Dark</button>
+                            <button type="button" data-theme-choice="light">Light</button>
+                            <button type="button" data-theme-choice="system">System</button>
+                        </div>
+                        <button type="button" class="custom-theme-toggle" data-theme-choice="custom">Custom color</button>
+                        <div class="custom-theme-controls" hidden>
+                            <label class="custom-color-row">Choose any color<input type="color" data-custom-hue value="#bc2f35" aria-label="Choose a theme color"></label>
+                            <label class="shade-row">Shade<input type="range" data-custom-shade min="0" max="100" value="70" aria-label="Choose lightest to darkest shade"></label>
+                            <div class="shade-endpoints"><span>Lightest</span><span>Darkest</span></div>
+                        <div class="theme-swatch-matrix" aria-label="Color swatches from lightest to darkest"></div>
+                        </div>
+                    </section>
+                    <button type="button" data-page="settingsPage">⚙️ Settings</button>
+                    <button type="button" class="sign-out-button">Sign out</button>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <section class="main-content">
+            <div class="fire-bg" aria-hidden="true"><span class="fire-wave fire-wave-1"></span><span class="fire-wave fire-wave-2"></span><span class="fire-wave fire-wave-3"></span><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i><i class="fire-ember"></i></div>
+
+
+            <!-- =====================
+                 HOME PAGE
+            ====================== -->
+
+            <div id="homePage" class="page active-page">
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <h1>
+                            Welcome to
+                            <span>Mystic Studies</span>
+                        </h1>
+
+                        <p>
+                            Learn, discuss, explore and grow together.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            data-page="chatPage"
+                        >
+                            ENTER COMMUNITY
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            💬
+                        </div>
+
+                        <h3>Community Chat</h3>
+
+                        <p>
+                            Connect and discuss with members.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🗳️
+                        </div>
+
+                        <h3>Voting</h3>
+
+                        <p>
+                            Create polls and share your opinion.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🤖
+                        </div>
+
+                        <h3>AETHRA AI</h3>
+
+                        <p>
+                            Your Mystic Intelligence assistant.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🎮
+                        </div>
+
+                        <h3>Games</h3>
+
+                        <p>
+                            Discover external playable games.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================
+                 CHAT PAGE
+            ====================== -->
+
+            <div id="chatPage" class="page">
+                <div class="chat-page-layout">
+                    <aside class="chat-list-panel" aria-label="Your chats">
+                        <div class="chat-list-heading">
+                            <h2>Chats</h2>
+                        </div>
+                        <button class="chat-list-item is-active" type="button" aria-current="page" aria-label="Open the Mystic Studies group chat">
+                            <img class="chat-list-avatar" src="./icons/mystic-official-192.png" alt="">
+                            <span class="chat-list-copy">
+                                <span class="chat-list-title-row">
+                                    <strong>Mystic Studies</strong>
+                                    <time id="chatListPreviewTime"></time>
+                                </span>
+                                <span id="chatListPreview" class="chat-list-preview">No messages yet</span>
+                            </span>
+                        </button>
+                    </aside>
+                <div class="chat-container">
+                    <header class="chat-conversation-header">
+                        <button id="chatConversationBack" class="chat-conversation-back" type="button" aria-label="Back to chats" title="Back to chats">←</button>
+                        <img src="./icons/mystic-official-192.png" alt="">
+                        <span><strong>Mystic Studies</strong><small>Shared group chat</small></span>
+                    </header>
+
+                    <!-- Blank messages area -->
+
+                    <div
+                        id="messages"
+                        class="messages"
+                    >
+
+                        <!--
+                            Messages will appear here later.
+
+                            We intentionally keep this blank
+                            because you requested no fake
+                            example messages.
+                        -->
+
+                    </div>
+
+                    <div id="messageSelectionBar" class="message-selection-bar" hidden>
+                        <span id="messageSelectionCount">0 selected</span>
+                        <div class="message-selection-actions">
+                            <button id="deleteSelectedMessages" type="button">Delete</button>
+                            <button id="cancelMessageSelection" type="button">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat input -->
+
+                    <div class="chat-input-area">
+
+<div class="chat-plus-wrapper">
+
+    <button
+        id="mediaButton"
+        class="add-button"
+        title="Add"
+        type="button"
+        aria-label="Open attachment menu"
+    >
+        ➕
+    </button>
+
+    <div
+        id="chatMediaMenu"
+        class="chat-media-menu"
+        hidden
+    >
+
+        <button type="button" data-media-action="photo">
+            📷 Photo
+        </button>
+
+        <button type="button" data-media-action="video">
+            🎥 Video
+        </button>
+
+        <button type="button" data-media-action="audio">
+            🎵 Audio
+        </button>
+
+        <button type="button" data-media-action="document">
+            📄 Document
+        </button>
+
+        <button type="button" data-media-action="files">
+            📎 Multiple Files
+        </button>
+
+        <button type="button" data-media-action="gif">
+            🎞️ GIF
+        </button>
+
+        <button type="button" data-media-action="emoji">
+            &#128522; Emoji picker
+        </button>
+
+        <button type="button" data-media-action="location">
+            📍 Current Location
+        </button>
+
+        <button type="button" data-media-action="live-location">
+            📡 Live Location
+        </button>
+
+        <button type="button" data-media-action="voice">
+            🎙️ Voice Recording
+        </button>
+
+    </div>
+
+</div>
+
+<button
+    id="emojiPickerToggle"
+    class="emoji-picker-toggle"
+    type="button"
+    aria-label="Choose an emoji"
+    aria-expanded="false"
+    aria-controls="emojiPicker"
+>&#128522;</button>
+
+<div id="emojiPicker" class="emoji-picker" role="group" aria-label="Choose an emoji" hidden></div>
+
+<input
+    type="file"
+    id="mediaFileInput"
+    hidden
+    multiple
+    accept="image/*,video/*,audio/*,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.md"
+>
+
+
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Type a message..."
+                        >
+
+                        <button
+                            id="dictateButton"
+                            class="dictate-button"
+                            type="button"
+                            aria-label="Start voice dictation"
+                            title="Dictate a message"
+                        >🎙</button>
+
+                        <button
+                            id="sendButton"
+                            class="send-button"
+                        >
+                            ➤
+                        </button>
+
+                    </div>
+
+                </div>
+                </div>
+            </div>
+
+
+
+            <!-- =====================
+                 VOTING PAGE
+            ====================== -->
+
+            <div id="votingPage" class="page">
+
+                <div class="poll-card">
+
+                    <h2>Create a Poll</h2>
+
+
+                    <input
+                        type="text"
+                        id="pollQuestion"
+                        placeholder="Enter your poll question..."
+                    >
+
+
+                    <input
+                        type="text"
+                        class="poll-option"
+                        placeholder="Option 1"
+                    >
+
+
+                    <input
+                        type="text"
+                        class="poll-option"
+                        placeholder="Option 2"
+                    >
+
+
+                    <button
+                        id="addOptionButton"
+                        class="secondary-button"
+                    >
+                        ➕ Add Option
+                    </button>
+
+
+                    <button
+                        id="createPollButton"
+                        class="primary-button"
+                    >
+                        CREATE POLL
+                    </button>
+
+                </div>
+
+
+                <!-- Polls will appear here later -->
+
+                <div
+                    id="pollsContainer"
+                    class="polls-container"
+                >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================
+                 MEMBERS PAGE
+            ====================== -->
+
+            <div id="membersPage" class="page">
+
+                <section id="memberAccessAdminPanel" class="feature-card member-access-admin" hidden>
+                    <div class="member-access-heading">
+                        <div>
+                            <h2>Member access</h2>
+                            <p>Revoke active members or open the separate page for accounts whose access was removed.</p>
+                        </div>
+                        <button id="openRevokedAccessPage" class="removed-access-open-button" type="button">
+                            Removed access <span id="removedAccessCount" class="removed-access-count">0</span>
+                        </button>
+                    </div>
+                    <div id="memberAccessControls" class="member-access-controls">
+                        <p>Member access controls will appear here.</p>
+                    </div>
+                </section>
+
+                <input
+                    type="text"
+                    id="memberSearch"
+                    class="search-bar"
+                    placeholder="🔍 Search members..."
+                >
+
+
+                <div
+                    id="membersContainer"
+                    class="members-container"
+                ></div>
+
+            </div>
+
+            <div id="revokedAccessPage" class="page">
+                <div class="page-header revoked-access-header">
+                    <button id="backToMembersFromRevoked" class="secondary-button" type="button">← Back to Members</button>
+                    <h1>Removed Access</h1>
+                    <p>Only administrators can see and restore access for these accounts.</p>
+                </div>
+                <input id="revokedAccessSearch" class="search-bar" type="search" placeholder="Search removed members by name or email">
+                <div id="revokedAccessList" class="member-access-controls revoked-access-list">
+                    <p>Removed member accounts will appear here.</p>
+                </div>
+            </div>
+
+
+
+            <!-- =====================
+                 GAMES PAGE
+            ====================== -->
+
+            <div id="gamesPage" class="page">
+
+                <div
+                    id="gamesContainer"
+                    class="games-container"
+                >
+
+                    <!-- External game links
+                         will appear here -->
+
+                </div>
+
+
+                <!-- Add Game Section -->
+
+                <div class="add-game-card">
+
+                    <h2>➕ Add a Game</h2>
+
+
+                    <input
+                        type="text"
+                        id="gameName"
+                        placeholder="Game name"
+                    >
+
+
+                    <input
+                        type="url"
+                        id="gameLink"
+                        placeholder="https://example.com"
+                    >
+
+
+                    <button
+                        id="addGameButton"
+                        class="primary-button"
+                    >
+                        ADD GAME LINK
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================
+                 AETHRA PAGE
+            ====================== -->
+
+            <div id="aethraPage" class="page">
+                <section class="ai-container" aria-label="AETHRA conversation">
+                    <header class="aethra-topbar">
+                        <button id="aethraArchiveToggle" class="aethra-archive-toggle" type="button" aria-label="Open AETHRA chat archive" aria-controls="aethraArchivePanel" aria-expanded="false" title="Chat archive">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10M19 16v6m-3-3h6"/></svg>
+                        </button>
+                        <img class="aethra-brand-icon" src="./icons/AETHRA%20AI.png" alt="" aria-hidden="true">
+                        <strong>AETHRA</strong>
+                        <button id="aethraCreatorToggle" class="aethra-creator-toggle" type="button" aria-label="Open AETHRA Creator Mode" aria-controls="aethraCreatorPanel" aria-expanded="false" title="Creator Mode" hidden>
+                            <img src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true">
+                            <span class="aethra-creator-label">Creator Mode</span>
+                        </button>
+                        <button id="aethraNewChat" class="aethra-new-chat" type="button" aria-label="Start a new AETHRA chat" title="New chat">＋</button>
+                    </header>
+                    <section id="aethraCreatorPanel" class="aethra-creator-panel" role="dialog" aria-modal="true" aria-labelledby="aethraCreatorTitle" hidden>
+                        <header class="aethra-creator-header">
+                            <img class="aethra-creator-mark" src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true">
+                            <div>
+                                <strong id="aethraCreatorTitle">AETHRA CREATOR MODE</strong>
+                                <span>Ultimate Administrator Command Centre</span>
+                            </div>
+                            <span class="aethra-creator-session">● ADMIN SESSION</span>
+                            <button id="aethraCreatorClose" type="button" aria-label="Close Creator Mode">×</button>
+                        </header>
+                        <div class="aethra-creator-workspace">
+                            <nav class="aethra-creator-nav" aria-label="Creator Mode workspace">
+                                <button type="button" data-creator-screen="dashboard" class="is-active" aria-label="Dashboard" title="Dashboard">✦ <span>Dashboard</span></button>
+                                <button type="button" data-creator-screen="conversation" aria-label="Creator Conversation" title="Creator Conversation">☏ <span>Creator Conversation</span></button>
+                            </nav>
+                            <div class="aethra-creator-content">
+                                <section data-creator-view="dashboard" class="aethra-creator-screen is-active" aria-label="Creator Mode dashboard">
+                                    <div class="aethra-creator-dashboard-hero">
+                                        <img src="./assets/creator/creator-mode-dashboard.jpeg" alt="AETHRA Creator Mode PRO MAX dashboard reference">
+                                        <div>
+                                            <span>ADMINISTRATOR COMMAND CENTRE</span>
+                                            <h2>Plan, preview, and improve Mystic Studies</h2>
+                                            <p>Ask AETHRA for a scoped proposal. Review it before taking any deployment action.</p>
+                                            <button type="button" data-creator-screen="conversation">Open Creator Conversation →</button>
+                                        </div>
+                                    </div>
+                                    <div class="aethra-creator-dashboard-cards">
+                                        <button type="button" data-creator-screen="conversation"><strong>✧ Creator Conversation</strong><span>Chat with AETHRA about a change</span></button>
+                                    </div>
+                                    <div id="aethraCreatorMobileNotice" class="aethra-creator-mobile-notice" role="status" hidden>AETHRA Creator Mode works on mobile. AETHRA Creator Studio's 3D workspace is for laptops and desktops.</div>
+                                    <div class="aethra-creator-disclaimer">Proposals are AI-generated previews. They do not modify files or deploy the website.</div>
+                                </section>
+                                <section data-creator-view="conversation" class="aethra-creator-screen" aria-label="Creator conversation" hidden>
+                                    <div class="aethra-creator-screen-heading"><div><span>PRO MAX · ADMINISTRATOR</span><h2>Creator Conversation</h2></div><button type="button" data-creator-clear>Clear chat</button></div>
+                                    <div id="aethraCreatorChatLog" class="aethra-creator-chat-log" role="log" aria-live="polite">
+                                        <div class="aethra-creator-chat-message assistant"><strong>AETHRA</strong><p>Tell me what you want to create, debug, or upgrade. I’ll prepare a proposal and identify what should be reviewed.</p></div>
+                                    </div>
+                                    <div class="aethra-creator-actions" aria-label="Creator actions">
+                                        <button type="button" data-creator-action="Create">Create</button>
+                                        <button type="button" data-creator-action="Debug">Debug</button>
+                                        <button type="button" data-creator-action="Upgrade">Upgrade</button>
+                                        <button type="button" data-creator-action="Preview">Preview</button>
+                                    </div>
+                                    <div class="aethra-creator-composer">
+                                        <textarea id="aethraCreatorInput" rows="2" placeholder="Describe the change you want..." aria-label="Message AETHRA Creator Mode"></textarea>
+                                        <button id="aethraCreatorSend" type="button" aria-label="Send Creator Mode request">➤</button>
+                                    </div>
+                                    <section class="aethra-local-companion" aria-label="Local code approval workflow">
+                                        <header><strong>Local code companion</strong><span>Changes stay local until you approve them.</span></header>
+                                        <div class="aethra-local-pair">
+                                            <label for="aethraCreatorPairCode">Terminal pairing code</label>
+                                            <input id="aethraCreatorPairCode" type="password" autocomplete="one-time-code" placeholder="Run the companion in your terminal first">
+                                            <button id="aethraCreatorPairButton" type="button">Connect local project</button>
+                                        </div>
+                                        <div id="aethraCreatorCompanionStatus" class="aethra-local-companion-status" role="status">Start `node .\aethra-local-companion.js` from your project folder, then open http://localhost:4173.</div>
+                                        <fieldset class="aethra-local-source-files">
+                                            <legend>Select only the source files needed for your requested change</legend>
+                                            <label><input type="checkbox" data-creator-source="index.html"> index.html</label>
+                                            <label><input type="checkbox" data-creator-source="style.css"> style.css</label>
+                                            <label><input type="checkbox" data-creator-source="script.js"> script.js</label>
+                                            <label><input type="checkbox" data-creator-source="aethra-api.js"> aethra-api.js</label>
+                                            <label><input type="checkbox" data-creator-source="aethra-studio.js"> aethra-studio.js</label>
+                                            <label><input type="checkbox" data-creator-source="aethra-commands.js"> aethra-commands.js</label>
+                                            <label><input type="checkbox" data-creator-source="mystic-media.js"> mystic-media.js</label>
+                                            <label><input type="checkbox" data-creator-source="service-worker.js"> service-worker.js</label>
+                                            <label><input type="checkbox" data-creator-source="manifest.json"> manifest.json</label>
+                                        </fieldset>
+                                        <label class="aethra-local-code-consent"><input id="aethraCreatorShareConsent" type="checkbox"> I approve sending these selected files to my configured AETHRA AI provider for this proposal only.</label>
+                                        <p class="aethra-local-deploy-warning">Applying updates local files only. Deployment is a separate action and publishes the entire public folder, including any existing local changes.</p>
+                                    </section>
+                                    <div class="aethra-creator-task" aria-live="polite">
+                                        <div class="aethra-creator-task-heading"><strong>Task progress</strong><span id="aethraCreatorTaskStatus">Ready</span></div>
+                                        <div class="aethra-creator-progress"><span id="aethraCreatorProgress"></span></div>
+                                    </div>
+                                    <div id="aethraCreatorPreview" class="aethra-creator-preview" aria-live="polite" hidden></div>
+                                    <div class="aethra-creator-footer">
+                                        <button id="aethraCreatorPreviewButton" type="button" class="aethra-creator-secondary">PREPARE PATCH PREVIEW</button>
+                                        <button id="aethraCreatorConfirmButton" type="button" class="aethra-creator-primary" disabled>APPLY APPROVED PATCH</button>
+                                        <button id="aethraCreatorDeployButton" type="button" class="aethra-creator-primary" disabled>DEPLOY LIVE WEBSITE</button>
+                                    </div>
+                                </section>
+                                <section data-creator-view="studio" class="aethra-creator-screen aethra-studio-screen" aria-label="AETHRA Creator Studio" hidden>
+                                    <header class="aethra-studio-header">
+                                        <div class="aethra-studio-title"><img src="./assets/creator/creator-studio-hub-symbol.png" alt="" aria-hidden="true"><div><span>3D GAME · ANIME · ANIMATION HUB</span><h2>AETHRA Creator Studio</h2></div></div>
+                                        <div class="aethra-studio-header-controls">
+                                            <div class="aethra-studio-tabs" role="tablist" aria-label="Creator Studio modes">
+                                                <button type="button" class="is-active" data-studio-mode="Game Studio">Game Studio</button>
+                                                <button type="button" data-studio-mode="Anime Studio">Anime Studio</button>
+                                            </div>
+                                            <span id="aethraCreatorPerformanceTier" class="aethra-creator-performance-tier">Performance: checking</span>
+                                            <span class="aethra-studio-connected"><i aria-hidden="true"></i> Connected: Firebase</span>
+                                        </div>
+                                    </header>
+                                    <nav class="aethra-studio-top-tabs" aria-label="Studio panels">
+                                        <button type="button" class="is-active" data-studio-tool="Scene">3D Viewport</button>
+                                        <button type="button" data-studio-tool="Assets">Asset Library</button>
+                                        <button type="button" data-studio-tool="Animation">Animation Timeline</button>
+                                        <button type="button" data-studio-tool="Assets">Scene Hierarchy</button>
+                                        <button type="button" data-studio-tool="Viewer">Import / Export</button>
+                                    </nav>
+                                    <div class="aethra-studio-workspace">
+                                        <nav class="aethra-studio-tool-rail" aria-label="Studio workspaces">
+                                            <button type="button" class="is-active" data-studio-tool="Scene" aria-pressed="true" title="Scene">⌂<span>Scene</span></button>
+                                            <button type="button" data-studio-tool="Conversation" aria-pressed="false" title="Conversation">☏<span>Chat</span></button>
+                                            <button type="button" data-studio-tool="Viewer" aria-pressed="false" title="Viewer">◉<span>Viewer</span></button>
+                                            <button type="button" data-studio-tool="Mesh Creator" aria-pressed="false" title="Mesh Creator">⬡<span>Mesh</span></button>
+                                            <button type="button" data-studio-tool="Rigging" aria-pressed="false" title="Rigging">♙<span>Rigging</span></button>
+                                            <button type="button" data-studio-tool="Animation" aria-pressed="false" title="Animation">✧<span>Animate</span></button>
+                                            <button type="button" data-studio-tool="Assets" aria-pressed="false" title="Assets">▤<span>Assets</span></button>
+                                            <button type="button" data-studio-tool="Director" aria-pressed="false" title="Production Director">✦<span>Director</span></button>
+                                            <button type="button" id="aethraStudioRailToggle" class="aethra-studio-rail-toggle" aria-label="Collapse workspace navigation" title="Collapse navigation">◂</button>
+                                        </nav>
+                                        <section class="aethra-studio-viewport-panel" aria-label="Editable 3D scene">
+                                            <div class="aethra-studio-viewport-toolbar">
+                                                <strong id="aethraStudioToolTitle">Scene</strong>
+                                                <div class="aethra-studio-view-tools" role="group" aria-label="Camera views">
+                                                    <button type="button" data-studio-view="front">Front</button><button type="button" data-studio-view="side">Side</button><button type="button" data-studio-view="back">Back</button><button type="button" data-studio-view="top">Top</button><button type="button" data-studio-view="perspective">3D</button>
+                                                </div>
+                                                <label class="aethra-studio-display-label">Display<select id="aethraStudioDisplayMode"><option value="solid">Solid</option><option value="wireframe">Wireframe</option><option value="solid-wire">Solid + wire</option></select></label>
+                                                <div class="aethra-studio-transform-tools" role="group" aria-label="Transform selection">
+                                                    <button type="button" data-studio-transform="position" aria-pressed="true" title="Move">↔</button>
+                                                    <button type="button" data-studio-transform="rotation" aria-pressed="false" title="Rotate">⟳</button>
+                                                    <button type="button" data-studio-transform="scale" aria-pressed="false" title="Scale">⤢</button>
+                                                </div>
+                                                <label class="aethra-studio-add-menu">Add
+                                                    <select id="aethraStudioCreateKind" aria-label="Create scene object">
+                                                        <option value="box">Box</option>
+                                                        <option value="sphere">Sphere</option>
+                                                        <option value="cylinder">Cylinder</option>
+                                                        <option value="house">House</option>
+                                                        <option value="tree">Tree</option>
+                                                        <option value="island">Island</option>
+                                                        <option value="character">Character</option>
+                                                        <option value="beast">Beast</option>
+                                                        <option value="weapon">Object / Weapon</option>
+                                                    </select>
+                                                </label>
+                                                <button id="aethraStudioCreateButton" type="button">＋ Create</button>
+                                            </div>
+                                            <div class="aethra-studio-canvas-wrap">
+                                                <canvas id="aethraStudioCanvas" aria-label="Interactive Babylon.js scene viewport"></canvas>
+                                                <div id="aethraStudioEmptyState" class="aethra-studio-empty-state">
+                                                    <strong>Your scene starts empty</strong>
+                                                    <span>Create an object or ask AETHRA to build a scene from your prompt.</span>
+                                                </div>
+                                                <div class="aethra-studio-crosshair" aria-hidden="true">＋</div>
+                                            </div>
+                                            <div id="aethraStudioStatus" class="aethra-studio-status" aria-live="polite">Loading scene tools…</div>
+                                        </section>
+                                        <aside class="aethra-studio-scene-sidebar" data-studio-panel="Scene" aria-label="Properties and asset library" hidden>
+                                            <section class="aethra-studio-side-panel aethra-studio-properties" aria-label="Selected object properties">
+                                                <header><strong>Properties</strong><span id="aethraStudioSelectedName">No object selected</span></header>
+                                                <details open><summary>Transform</summary>
+                                                    <div class="aethra-studio-transform-group"><strong>Position</strong><label>X<input id="aethraStudioPosX" type="number" step="0.1" value="0" disabled></label><label>Y<input id="aethraStudioPosY" type="number" step="0.1" value="0" disabled></label><label>Z<input id="aethraStudioPosZ" type="number" step="0.1" value="0" disabled></label></div>
+                                                    <div class="aethra-studio-transform-group"><strong>Rotation</strong><label>X<input id="aethraStudioRotX" type="number" step="1" value="0" disabled></label><label>Y<input id="aethraStudioRotY" type="number" step="1" value="0" disabled></label><label>Z<input id="aethraStudioRotZ" type="number" step="1" value="0" disabled></label></div>
+                                                    <div class="aethra-studio-transform-group"><strong>Scale</strong><label>X<input id="aethraStudioScaleX" type="number" step="0.1" value="1" disabled></label><label>Y<input id="aethraStudioScaleY" type="number" step="0.1" value="1" disabled></label><label>Z<input id="aethraStudioScaleZ" type="number" step="0.1" value="1" disabled></label></div>
+                                                </details>
+                                                <details open><summary>Material</summary><label class="aethra-studio-color-label">Base colour<input id="aethraStudioObjectColor" type="color" value="#8c63d9" disabled></label></details>
+                                                <div class="aethra-studio-property-actions"><button id="aethraStudioDuplicate" type="button" disabled>Duplicate</button><button id="aethraStudioDelete" type="button" disabled>Delete</button></div>
+                                            </section>
+                                            <section class="aethra-studio-side-panel aethra-studio-asset-library" aria-label="Asset library">
+                                                <header><strong>Asset Library</strong><span id="aethraStudioAssetCount">0 assets</span></header>
+                                                <label class="aethra-studio-asset-search">Search assets<input id="aethraStudioAssetSearch" type="search" placeholder="Search assets…"></label>
+                                                <div class="aethra-studio-asset-categories"><button class="is-active" type="button" data-studio-asset-filter="all">All</button><button type="button" data-studio-asset-filter="character">Characters</button><button type="button" data-studio-asset-filter="imported">Models</button></div>
+                                                <div id="aethraStudioAssetList" class="aethra-studio-asset-list" aria-live="polite">No scene objects.</div>
+                                                <input id="aethraStudioModelInput" type="file" accept=".glb,.gltf,.obj,.stl,.babylon" hidden>
+                                                <button id="aethraStudioImport" type="button">Import asset</button>
+                                                <button id="aethraStudioModelInfo" type="button" disabled>Inspect selected model</button>
+                                            </section>
+                                        </aside>
+                                        <aside class="aethra-studio-assistant" aria-label="AETHRA Studio assistant" data-studio-panel="Conversation" hidden>
+                                            <header><span>✦</span><div><strong id="aethraStudioChatTitle">Game Studio Conversation</strong><small>Separate chat history for each studio</small></div><button id="aethraStudioChatClear" type="button">Clear</button></header>
+                                            <div id="aethraStudioChatLog" class="aethra-creator-chat-log aethra-studio-chat-log" role="log" aria-live="polite">
+                                                <div class="aethra-creator-chat-message assistant"><strong>AETHRA</strong><p>Describe the world or character you want. I can create supported scene objects and animations, and help draft sound and lip-sync code.</p></div>
+                                            </div>
+                                            <div class="aethra-studio-code-panel">
+                                                <div><strong>Code guidance</strong><button id="aethraStudioCopyCode" type="button" disabled>Copy</button></div>
+                                                <pre id="aethraStudioCode">Generated code guidance will appear here. It is never executed automatically.</pre>
+                                            </div>
+                                            <div class="aethra-creator-composer">
+                                                <textarea id="aethraStudioChatInput" rows="2" placeholder="Describe a scene, character, reaction, or animation…" aria-label="Message AETHRA Creator Studio"></textarea>
+                                                <button id="aethraStudioChatSend" type="button" aria-label="Send Studio chat message">➤</button>
+                                            </div>
+                                            <p class="aethra-studio-capability-note">AI model generation, speech generation and automatic lip-sync need providers that are not configured in this project.</p>
+                                        </aside>
+                                        <section class="aethra-studio-workspace-info" data-studio-panel="Viewer" hidden aria-label="Model viewer">
+                                            <header><strong>Model Viewer</strong><span>Imported model inspection</span></header>
+                                            <p>Import a model to inspect it in the viewport. Orbit, zoom and pan use the mouse; camera presets are above the canvas.</p>
+                                            <div id="aethraStudioModelDetails" class="aethra-studio-model-details">No model loaded.</div>
+                                            <label class="aethra-studio-file-action">Open model<input id="aethraStudioViewerInput" type="file" accept=".glb,.gltf,.obj,.stl,.babylon"></label>
+                                            <button type="button" id="aethraStudioViewerExport">Export selected as GLB</button>
+                                        </section>
+                                        <section class="aethra-studio-workspace-info" data-studio-panel="Mesh Creator" hidden aria-label="Mesh creator">
+                                            <header><strong>Mesh Creator</strong><span>Scene objects and wire display</span></header>
+                                            <p>Select a procedural object to adjust its position, material colour, and transforms. Imported topology editing is not available in this editor yet.</p>
+                                            <div class="aethra-studio-wire-tools"><button id="aethraStudioAddWire" type="button">＋ Add wire display</button><button id="aethraStudioRemoveWire" type="button">− Remove wire display</button></div>
+                                            <button type="button" id="aethraStudioMeshAdd">＋ Add selected primitive</button>
+                                        </section>
+                                        <section class="aethra-studio-workspace-info" data-studio-panel="Rigging" hidden aria-label="Character rigging">
+                                            <header><strong>Character Rigging</strong><span id="aethraStudioRigDetail">No character selected</span></header>
+                                            <p>Procedural characters use simple pivot controls for basic reactions. Imported skeletons can be inspected and preserved; automatic skinning and weight painting are not configured.</p>
+                                            <button type="button" id="aethraStudioRigDetailButton">Create procedural pivot hierarchy</button>
+                                            <div id="aethraStudioRigInfo" class="aethra-studio-model-details">Select a character to inspect rig data.</div>
+                                        </section>
+                                        <section class="aethra-studio-workspace-info" data-studio-panel="Animation" hidden aria-label="Animation tools">
+                                            <header><strong>Animation</strong><span>Scene clips</span></header>
+                                            <p>Use procedural character reactions or play clips embedded in imported models. This workspace does not create or retarget weighted skeleton animation.</p>
+                                            <div class="aethra-studio-dock-buttons"><button type="button" data-studio-rig-action="wave">Wave</button><button type="button" data-studio-rig-action="walk">Walk</button><button type="button" data-studio-rig-action="attack">Attack</button><button id="aethraStudioClipPlay" type="button">Play imported clips</button></div>
+                                        </section>
+                                        <section class="aethra-studio-workspace-info" data-studio-panel="Assets" hidden aria-label="Studio assets">
+                                            <header><strong>Project Assets</strong><span>Current scene</span></header>
+                                            <p>Scene objects are retained in the current project and can be exported as GLB. Download a project file to keep a local copy.</p>
+                                            <div id="aethraStudioAssetWorkspaceList" class="aethra-studio-model-details">No scene objects.</div>
+                                            <div class="aethra-studio-dock-buttons"><button id="aethraStudioSaveCopy" type="button">Save project copy</button><button id="aethraStudioExportCopy" type="button">Export scene GLB</button></div>
+                                        </section>
+                                        <section class="aethra-studio-workspace-info aethra-production-director" data-studio-panel="Director" hidden aria-label="AI production director">
+                                            <header><strong id="aethraStudioDirectorTitle">Anime Production Director</strong><span id="aethraStudioDirectorMode">One prompt · automatic structured breakdown</span></header>
+                                            <p id="aethraStudioDirectorIntro">Create a continuous production outline from one story prompt. The planner works in code on this laptop and saves an editable scene list.</p>
+                                            <label class="aethra-production-story-label">Story or game description<textarea id="aethraProductionPrompt" rows="5" maxlength="12000" placeholder="Describe the whole story, characters, locations, actions, and ending…"></textarea></label>
+                                            <div id="aethraAnimeProductionOptions" class="aethra-production-options">
+                                                <label>Target runtime<select id="aethraProductionDuration"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label>
+                                            </div>
+                                            <div id="aethraGameProductionOptions" class="aethra-production-options" hidden>
+                                                <label>Build target<select id="aethraGameTarget"><option value="both">Mobile and laptop</option><option value="mobile">Mobile</option><option value="laptop">Laptop</option></select></label>
+                                                <span>Graphics target: Auto. Real APK and desktop packages need build tools.</span>
+                                            </div>
+                                            <div class="aethra-production-actions"><button id="aethraProductionExample" type="button">Load a sample story</button><button id="aethraProductionGenerate" type="button">Generate production plan</button><button id="aethraProductionSave" type="button" disabled>Download project files</button></div>
+                                            <div id="aethraProductionStatus" class="aethra-studio-model-details" aria-live="polite">No production plan yet.</div>
+                                            <div id="aethraProductionLimit" class="aethra-production-limit">The plan organizes the full runtime into scenes and continuity notes. It does not render a 1–2 hour film or create voice, character, or video media.</div>
+                                            <div id="aethraProductionSceneList" class="aethra-production-scene-list" aria-label="Generated production scenes"></div>
+                                            <div class="aethra-production-actions"><button id="aethraProductionPreviewFirst" type="button" disabled>Build first scene preview</button><button id="aethraProductionAethra" type="button" disabled>Ask AETHRA for director notes</button></div>
+                                            <small class="aethra-production-provider-note">Director notes use the configured AETHRA provider and may count against its usage quota. The local outline planner does not call an AI service.</small>
+                                            <pre id="aethraProductionDirectorNotes" class="aethra-production-notes" hidden></pre>
+                                        </section>
+                                    </div>
+                                    <footer class="aethra-studio-dock">
+                                        <section class="aethra-studio-dock-panel" aria-label="Mesh and rigging tools">
+                                            <header><strong>Mesh &amp; Rigging</strong><span id="aethraStudioRigStatus">No rig selected</span></header>
+                                            <div class="aethra-studio-dock-buttons">
+                                                <button type="button" data-studio-create="box">Add Box</button>
+                                                <button type="button" data-studio-create="island">Build Island</button>
+                                                <button type="button" data-studio-create="character">Add Character</button>
+                                                <button type="button" data-studio-rig-action="wave">Wave</button>
+                                                <button type="button" data-studio-rig-action="attack">Attack</button>
+                                            </div>
+                                            <label class="aethra-studio-environment">Season
+                                                <select id="aethraStudioSeason"><option value="spring">Spring</option><option value="summer" selected>Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select>
+                                            </label>
+                                            <label class="aethra-studio-environment">Weather
+                                                <select id="aethraStudioWeather"><option value="clear" selected>Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option></select>
+                                            </label>
+                                            <label class="aethra-studio-environment">Time
+                                                <select id="aethraStudioTime"><option value="day" selected>Day</option><option value="sunset">Sunset</option><option value="night">Night</option></select>
+                                            </label>
+                                        </section>
+                                        <section class="aethra-studio-dock-panel aethra-studio-timeline" aria-label="Animation timeline">
+                                            <header><strong>Animation Timeline</strong><span>30 FPS</span></header>
+                                            <div class="aethra-studio-timeline-track"><span id="aethraStudioTimelinePlayhead"></span><span class="aethra-studio-timeline-empty">Create or ask AETHRA for an animation</span></div>
+                                            <div class="aethra-studio-dock-buttons">
+                                                <button id="aethraStudioPlay" type="button">▶ Play</button>
+                                                <button id="aethraStudioStop" type="button">■ Stop</button>
+                                                <button id="aethraStudioRig" type="button">Create simple rig</button>
+                                            </div>
+                                        </section>
+                                        <section class="aethra-studio-dock-panel aethra-studio-record-panel" aria-label="Anime recording and export">
+                                            <header><strong>Scene Tools</strong><span>Current workspace</span></header>
+                                            <p>Recording captures only the 3D scene canvas, not your screen, chat, or other apps.</p>
+                                            <div class="aethra-studio-dock-buttons">
+                                                <button id="aethraStudioRecord" type="button">● Record Scene</button>
+                                                <button id="aethraStudioExport" type="button">Export GLB</button>
+                                                <button id="aethraStudioSave" type="button">Save Project</button>
+                                            </div>
+                                            <div id="aethraStudioRecordingStatus" aria-live="polite">No recording</div>
+                                        </section>
+                                        <section class="aethra-studio-dock-panel aethra-studio-performance" aria-label="Performance settings">
+                                            <header><strong>Performance</strong><span id="aethraStudioFps">Ready</span></header>
+                                            <label>Viewport quality<select id="aethraStudioQuality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+                                            <p>Lower quality reduces GPU load on smaller laptops.</p>
+                                        </section>
+                                    </footer>
+                                </section>
+                            </div>
+                            <aside class="aethra-creator-history" aria-label="Creator activity history">
+                                <strong>Activity</strong>
+                                <div id="aethraCreatorHistory"></div>
+                            </aside>
+                        </div>
+                    </section>
+                    <aside id="aethraArchivePanel" class="aethra-archive-panel" aria-label="AETHRA chat archive" hidden>
+                        <div class="aethra-archive-heading">
+                            <strong>Chat archive</strong>
+                            <button id="aethraArchiveClose" type="button" aria-label="Close chat archive">×</button>
+                        </div>
+                        <p id="aethraArchiveStatus" class="aethra-archive-status" aria-live="polite">Your saved AETHRA chats</p>
+                        <div id="aethraArchiveList" class="aethra-archive-list"></div>
+                    </aside>
+                    <div id="aiMessages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions">
+                        <div class="ai-message aethra ai-welcome-message">
+                            <strong>AETHRA</strong>
+                            <p>What would you like to learn today?</p>
+                        </div>
+                    </div>
+                    <div class="ai-input-area">
+                        <div class="ai-scroll-controls" aria-label="Conversation scroll controls">
+                            <button id="aiScrollTop" type="button" aria-label="Scroll to first message" title="Scroll to first message">↑</button>
+                            <button id="aiScrollBottom" type="button" aria-label="Scroll to latest message" title="Scroll to latest message">↓</button>
+                        </div>
+                        <div class="ai-composer">
+                            <div id="aiCommandMenu" class="ai-command-menu" role="group" aria-label="AETHRA commands" hidden></div>
+                            <div id="aiAttachmentMenu" class="ai-attachment-menu" role="group" aria-label="Add attachments or tools" hidden>
+                                <div class="ai-attachment-menu-actions">
+                                    <button id="aiUploadImageButton" type="button" title="Upload image">Image</button>
+                                    <button id="aiUploadButton" type="button" title="Upload file">File</button>
+                                    <button id="aiFolderButton" type="button" title="Upload folder">Folder</button>
+                                </div>
+                                <div class="ai-tool-menu-heading">Tools</div>
+                                <div id="aiToolMenuOptions"></div>
+                            </div>
+                            <input id="aiImageInput" type="file" accept="image/*" multiple hidden>
+                            <input id="aiFileInput" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.java,.c,.h,.cpp,.hpp,.cs,.go,.rs,.php,.rb,.swift,.kt,.html,.css,.scss,.sql,.sh,.ps1,.yml,.yaml,.xml,.toml,.ipynb,.r,.scala,.dart,.vue,.svelte,.ini,.bat,.cmd" multiple hidden>
+                            <input id="aiFolderInput" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.java,.c,.h,.cpp,.hpp,.cs,.go,.rs,.php,.rb,.swift,.kt,.html,.css,.scss,.sql,.sh,.ps1,.yml,.yaml,.xml,.toml,.ipynb,.r,.scala,.dart,.vue,.svelte,.ini,.bat,.cmd" multiple webkitdirectory directory hidden>
+                            <div id="aiAttachmentList" class="ai-attachment-list" aria-live="polite" hidden></div>
+                            <div id="aiDropOverlay" class="ai-drop-overlay" aria-hidden="true">Drop files to attach</div>
+                            <div class="ai-editor">
+                                <div id="aiInputPreview" class="ai-input-preview" aria-hidden="true"></div>
+                                <textarea id="aiInput" rows="1" placeholder="Ask AETHRA anything…" aria-label="Message AETHRA" aria-expanded="false" spellcheck="true"></textarea>
+                            </div>
+                            <div class="ai-composer-footer">
+                                <button id="aiToolsToggle" class="ai-tools-toggle aethra-control" type="button" aria-label="Add attachments or choose a tool" aria-controls="aiAttachmentMenu" aria-expanded="false" title="Add or choose a tool">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                </button>
+                                <div class="ai-composer-footer-right">
+                                    <button id="aiThinkToggle" class="ai-think-toggle aethra-control" type="button" aria-label="Think mode is off" aria-pressed="false" title="Think mode: Off">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5a4 4 0 0 0-4 4 4.1 4.1 0 0 0 .5 2 4.5 4.5 0 0 0 1.5 8v2h9v-2a4.5 4.5 0 0 0 1.5-8 4.1 4.1 0 0 0 .5-2 4 4 0 0 0-4-4c-.8 0-1.5.2-2 .6-.5-.4-1.2-.6-2-.6ZM9 20h6M9 22h6M12 4v3M7.3 6.2l2 2M16.7 6.2l-2 2M6 12h3M18 12h-3"/></svg>
+                                        <span>Think</span><small id="aiThinkState">OFF</small>
+                                    </button>
+                                    <button id="aiVoiceButton" class="ai-voice-button aethra-control" type="button" aria-label="Start voice input" title="Voice input">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+                                    </button>
+                                    <button id="aiSendButton" class="ai-send-button aethra-control" type="button" aria-label="Send message" title="Send message" disabled>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="aethraImageLightbox" class="aethra-image-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+                        <button id="aethraImageLightboxClose" type="button" class="aethra-image-lightbox-close" aria-label="Close image preview">×</button>
+                        <img id="aethraImageLightboxImage" alt="">
+                    </div>
+                    <div id="aethraFileViewer" class="aethra-file-viewer" role="dialog" aria-modal="true" aria-label="File preview" hidden>
+                        <section class="aethra-file-viewer-panel">
+                            <header><strong id="aethraFileViewerTitle">File preview</strong><button id="aethraFileViewerClose" type="button" aria-label="Close file preview">×</button></header>
+                            <pre id="aethraFileViewerCode" hidden></pre>
+                            <iframe id="aethraFileViewerFrame" title="PDF preview" hidden></iframe>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- =====================
+                 SETTINGS PAGE
+            ====================== -->
+
+            <div id="studioPage" class="page aethra-studio-app-page" aria-label="AETHRA Game and Anime Studio">
+                <div class="aethra-studio-app-heading">
+                    <span>CREATION WORKSPACE</span>
+                    <strong>AETHRA Studio</strong>
+                    <p>Choose Game Studio or Anime Studio from the app bar.</p>
+                </div>
+            </div>
+            <div id="settingsPage" class="page">
+
+                <div class="settings-card">
+
+                    <h2>Account</h2>
+
+                    <button>
+                        Edit Profile
+                    </button>
+
+                    <button>
+                        Change Password
+                    </button>
+
+                </div>
+<!-- ADMIN PANEL -->
+
+                <div class="admin-card">
+
+                    <h2>
+                        👑 Admin Panel
+                    </h2>
+
+                    <p>
+                        Administrator controls for
+                        Mystic Studies.
+                    </p>
+
+
+                    <button
+                        id="adminButton"
+                        class="primary-button"
+                    >
+                        OPEN ADMIN PANEL
+                        <span id="adminPendingCount" class="admin-pending-count" hidden></span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+<!-- =====================
+     REAL ADMIN PANEL PAGE
+===================== -->
+
+<div id="adminPage" class="page">
+
+    <div class="page-header">
+
+        <h1>👑 Admin Panel</h1>
+
+        <p>
+            Mystic Studies administration
+        </p>
+
+    </div>
+
+
+    <!-- WAITING ROOM -->
+
+    <div class="feature-card">
+
+        <h2>🚪 Waiting Room</h2>
+
+        <p>
+            New members waiting for approval
+            will appear here.
+        </p>
+
+        <div id="waitingRoomContainer">
+
+            <p>
+                Loading waiting members...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MEMBER MANAGEMENT -->
+
+    <div class="feature-card">
+
+        <h2><span class="members-icon-frame members-admin-icon" aria-hidden="true"><img src="./assets/group-members-icon.jpeg" alt=""></span> Member Management</h2>
+
+        <div id="adminMembersContainer">
+
+            <p>
+                Member management will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENTS -->
+
+    <div class="feature-card">
+
+        <h2>📢 Announcements</h2>
+
+        <textarea
+            id="adminAnnouncementInput"
+            placeholder="Write an announcement..."
+        ></textarea>
+
+        <button
+            id="adminAnnouncementButton"
+            class="primary-button"
+        >
+            POST ANNOUNCEMENT
+        </button>
+
+    </div>
+
+
+    <!-- ADMIN INFORMATION -->
+
+    <div class="feature-card">
+
+        <h2>🛡️ Administrator</h2>
+
+        <p>
+            Logged in as:
+            <strong>BHOOPENDRA</strong>
+        </p>
+
+        <p>
+            Role:
+            <strong>ADMIN</strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+
+</section>
+
+
+     
+
+
+        <!-- =========================
+             MOBILE NAVIGATION
+        ========================== -->
+
+        <nav class="mobile-navigation">
+
+            <button
+                class="mobile-nav-button"
+                data-page="homePage"
+                data-tooltip="Home" aria-label="Home" title="Home"
+            >
+                🏠
+                <span>Home</span>
+            </button>
+
+
+            <button
+                class="mobile-nav-button"
+                data-page="chatPage"
+                data-tooltip="Chat" aria-label="Chat" title="Chat"
+            >
+                💬
+                <span>Chat</span>
+            </button>
+
+
+            <button
+                class="mobile-nav-button"
+                data-page="votingPage"
+                data-tooltip="Voting" aria-label="Voting" title="Voting"
+            >
+                🗳️
+                <span>Voting</span>
+            </button>
+
+
+            <button
+                class="mobile-nav-button"
+                data-page="membersPage"
+                data-tooltip="Members" aria-label="Members" title="Members"
+            >
+                <span class="members-icon-frame members-tab-icon" aria-hidden="true"><img src="./assets/group-members-icon.jpeg" alt=""></span>
+                <span>Members</span>
+            </button>
+
+
+            <button
+                class="mobile-nav-button"
+                data-page="gamesPage"
+                data-tooltip="Games" aria-label="Games" title="Games"
+            >
+                🎮
+                <span>Games</span>
+            </button>
+
+            <button class="mobile-nav-button" data-page="aethraPage" data-tooltip="AETHRA AI" aria-label="AETHRA AI" title="AETHRA AI">
+                ✨
+                <span>AETHRA</span>
+            </button>
+
+            <button class="mobile-nav-button" data-page="settingsPage" data-tooltip="Settings" aria-label="Settings" title="Settings">
+                ⚙️
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+
+    </main>
+
+
+    <div class="mystic-credit" aria-label="Created by Bhoopendra">CREATED BY BHOOPENDRA</div>
+
+    <div id="chatMediaViewer" class="chat-media-viewer" role="dialog" aria-modal="true" aria-label="Chat attachment viewer" hidden>
+        <section class="chat-media-viewer-panel">
+            <header class="chat-media-viewer-header">
+                <strong id="chatMediaViewerTitle">Attachment</strong>
+                <button id="chatMediaViewerClose" type="button" aria-label="Close attachment viewer">×</button>
+            </header>
+            <div id="chatMediaViewerContent" class="chat-media-viewer-content"></div>
+        </section>
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+   <script src="https://cdn.babylonjs.com/babylon.js"></script>
+   <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+   <script src="https://cdn.babylonjs.com/serializers/babylonjs.serializers.min.js"></script>
+   <script type="module" src="./script.js?v=50"></script>
+
+    <script>
+      const startMysticWelcome = () => {
+        window.setTimeout(() => document.getElementById("loadingScreen")?.classList.remove("active"), 2800);
+      };
+      if (document.readyState === "complete") startMysticWelcome();
+      else window.addEventListener("load", startMysticWelcome, { once: true });
+      if ("serviceWorker" in navigator && window.location.origin !== "http://localhost:4173") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js?v=45")
+            .catch((error) => {
+              console.error("Service worker registration failed:", error);
+            });
+        });
+      }
+    </script>
+</body>
+</html>

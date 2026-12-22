@@ -1,0 +1,12 @@
+{
+  "name": "AETHRA Creator Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "AETHRA local app",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm run check"
+}
