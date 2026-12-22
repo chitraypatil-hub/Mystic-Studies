@@ -78,3 +78,15 @@ test("mesh wires, outline builder, and rig project download are wired to control
     assert.match(studioModule, /aethra-rig-project/);
     assert.match(studioModule, /not a skinned FBX or GLB character/);
 });
+
+test("anime coach encourages with actionable notes and recording accepts voice audio", () => {
+    assert.match(studioModule, /positive and supportive anime film-making coach/);
+    assert.match(studioModule, /one specific strength/);
+    assert.match(studioModule, /up to three achievable improvements/);
+    assert.ok(html.includes('id="aethraStudioVoiceTrack"'));
+    assert.ok(html.includes('id="aethraStudioVoicePreview"'));
+    assert.match(studioModule, /createMediaStreamDestination/);
+    assert.match(studioModule, /updateVoiceLipSync/);
+    assert.match(studioModule, /video\/mp4/);
+    assert.match(studioModule, /aethra-scene-recording\.\$\{extension\}/);
+});

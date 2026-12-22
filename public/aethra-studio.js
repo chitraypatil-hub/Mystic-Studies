@@ -68,6 +68,10 @@ export function createAethraStudioWorkspace({
     let renderScene = null;
     let recording = null;
     let recordingChunks = [];
+    let voiceTrackUrl = null;
+    let recordingAudioContext = null;
+    let recordingAudio = null;
+    let recordingAnalyser = null;
     let isOpen = false;
     let requestInProgress = false;
     let currentMode = "Game Studio";
@@ -296,7 +300,7 @@ export function createAethraStudioWorkspace({
         try {
             const response = await askAethra({
                 command: "/studio",
-                message: `Review this ${productionPlan.mode} production outline and give concise direction on continuity, pacing, and a first-scene improvement. Do not create or modify scene objects. Return no scene actions.\n\n${JSON.stringify({title: productionPlan.title, runtimeMinutes: productionPlan.runtimeMinutes, scenes: productionPlan.scenes.slice(0, 8), continuity: productionPlan.continuity})}`,
+                message: `You are AETHRA, an encouraging anime film coach. Give positive, practical creative feedback. Begin with one specific strength in this outline, then offer up to three achievable improvements with a short reason or concrete next step. Keep the creator's original intent. Be warm, clear, and respectful; never shame the creator or call their idea bad. Be honest about technical limitations. Review continuity, pacing, and one first-scene improvement. Do not create or modify scene objects. Return no scene actions.\n\n${JSON.stringify({title: productionPlan.title, runtimeMinutes: productionPlan.runtimeMinutes, scenes: productionPlan.scenes.slice(0, 8), continuity: productionPlan.continuity})}`,
                 history: [],
                 files: []
             });
@@ -368,6 +372,7 @@ export function createAethraStudioWorkspace({
             }, material, {x: 0, y: 1.2, z: 0});
             const head = makeMesh(root, `${id}-head`, "CreateSphere", {diameter: 0.6, segments: 16}, material, {x: isBeast ? 0.95 : 0, y: isBeast ? 1.35 : 2.15, z: 0});
             rig.head = head;
+            if (!isBeast) rig.mouth = makeMesh(root, `${id}-mouth`, "CreateSphere", {diameterX: 0.2, diameterY: 0.055, diameterZ: 0.045, segments: 8}, secondary, {x: 0, y: 2.04, z: 0.285});
             if (isBeast) {
                 for (const x of [-0.55, 0.55]) {
                     for (const z of [-0.28, 0.28]) {
@@ -519,6 +524,7 @@ export function createAethraStudioWorkspace({
             engine = new BABYLON.Engine(canvas, true, {preserveDrawingBuffer: true, stencil: true});
             engine.setHardwareScalingLevel({low: 2, medium: 1.4, high: 1}[viewportQuality]);
             scene = new BABYLON.Scene(engine);
+            scene.onBeforeRenderObservable.add(updateVoiceLipSync);
             scene.clearColor = new BABYLON.Color4(0.035, 0.045, 0.09, 1);
             camera = new BABYLON.ArcRotateCamera("studio-camera", -Math.PI / 2, Math.PI / 3, 14, new BABYLON.Vector3(0, 1, 0), scene);
             camera.lowerRadiusLimit = 2;
@@ -757,7 +763,7 @@ export function createAethraStudioWorkspace({
                 }
             }));
             const data = await askAethra({
-                message: `${requestText}\n\nCurrent scene objects: ${JSON.stringify(sceneInventory)}\nCurrent mode: ${currentMode}\nCurrent environment: ${JSON.stringify(currentEnvironment)}`,
+                message: `${currentMode === "Anime Studio" ? "You are AETHRA, a positive and supportive anime film-making coach. For story and film questions, first identify something specific that is working, then give clear, small, actionable ways to improve it. Explain how each change can help the audience. Preserve the creator's idea and voice. Never shame or dismiss their work; be honest and kind about limitations. If they ask for a scene edit, give encouragement and the requested scene actions. Avoid generic praise." : "Be a helpful, constructive game-making assistant."}\n\n${requestText}\n\nCurrent scene objects: ${JSON.stringify(sceneInventory)}\nCurrent mode: ${currentMode}\nCurrent environment: ${JSON.stringify(currentEnvironment)}`,
                 command: "/studio",
                 provider: geminiMode ? "gemini" : chatgptMode ? "openai" : null,
                 history: history.slice(-8),
@@ -817,7 +823,36 @@ export function createAethraStudioWorkspace({
             return;
         }
         const stream = canvas.captureStream(30);
-        const mimeType = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+        const selectedVoice = document.getElementById("aethraStudioVoiceTrack")?.files?.[0];
+        if (selectedVoice) {
+            const audio = voiceTrackUrl ? new Audio(voiceTrackUrl) : null;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!audio || !AudioContextClass) {
+                recordingStatus.textContent = "This browser cannot mix the selected voice track.";
+                stream.getTracks().forEach((track) => track.stop());
+                return;
+            }
+            try {
+                recordingAudioContext = new AudioContextClass();
+                const source = recordingAudioContext.createMediaElementSource(audio);
+                recordingAnalyser = recordingAudioContext.createAnalyser();
+                recordingAnalyser.fftSize = 256;
+                const destination = recordingAudioContext.createMediaStreamDestination();
+                source.connect(recordingAnalyser);
+                recordingAnalyser.connect(destination);
+                recordingAnalyser.connect(recordingAudioContext.destination);
+                destination.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+                recordingAudio = audio;
+                audio.currentTime = 0;
+            } catch (error) {
+                stream.getTracks().forEach((track) => track.stop());
+                recordingAudioContext?.close();
+                recordingAudioContext = null;
+                recordingStatus.textContent = `Voice track could not be prepared: ${error instanceof Error ? error.message : "unsupported audio"}.`;
+                return;
+            }
+        }
+        const mimeType = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
             .find((type) => MediaRecorder.isTypeSupported(type));
         try {
             recording = new MediaRecorder(stream, mimeType ? {mimeType} : undefined);
@@ -832,14 +867,40 @@ export function createAethraStudioWorkspace({
         };
         recording.onstop = () => {
             stream.getTracks().forEach((track) => track.stop());
-            if (recordingChunks.length) downloadBlob(new Blob(recordingChunks, {type: recording.mimeType || "video/webm"}), "aethra-scene-recording.webm");
+            if (recordingAudio) recordingAudio.pause();
+            recordingAnalyser = null;
+            recordingAudio = null;
+            for (const entry of objects.values()) if (entry.rig?.mouth) entry.rig.mouth.scaling.y = 1;
+            recordingAudioContext?.close();
+            recordingAudioContext = null;
+            if (recordingChunks.length) {
+                const type = recording.mimeType || "video/webm";
+                const extension = type.includes("mp4") ? "mp4" : "webm";
+                downloadBlob(new Blob(recordingChunks, {type}), `aethra-scene-recording.${extension}`);
+            }
             recordingChunks = [];
             recordButton.textContent = "● Record Scene";
             recordingStatus.textContent = "Scene recording saved.";
         };
         recording.start(500);
+        if (recordingAudioContext && recordingAudio) {
+            recordingAudioContext.resume().then(() => recordingAudio?.play()).catch(() => {
+                recordingStatus.textContent = "Audio playback was blocked. Play the voice preview and try recording again.";
+            });
+        }
         recordButton.textContent = "■ Stop Recording";
-        recordingStatus.textContent = "Recording only the 3D viewport canvas.";
+        recordingStatus.textContent = selectedVoice ? "Recording the viewport with your voice track and basic audio-driven mouth movement." : "Recording the 3D viewport without a voice track.";
+    }
+
+    function updateVoiceLipSync() {
+        if (!recordingAnalyser) return;
+        const levels = new Uint8Array(recordingAnalyser.frequencyBinCount);
+        recordingAnalyser.getByteFrequencyData(levels);
+        const average = levels.reduce((sum, value) => sum + value, 0) / Math.max(1, levels.length);
+        const openness = 1 + Math.min(2.2, average / 26);
+        for (const entry of objects.values()) {
+            if (entry.rig?.mouth) entry.rig.mouth.scaling.y = openness;
+        }
     }
 
     function saveProject() {
@@ -1115,6 +1176,22 @@ export function createAethraStudioWorkspace({
         setStatus("Scene animations stopped.");
     });
     recordButton?.addEventListener("click", recordScene);
+    document.getElementById("aethraStudioVoiceTrack")?.addEventListener("change", (event) => {
+        const file = event.target.files?.[0];
+        const preview = document.getElementById("aethraStudioVoicePreview");
+        if (!preview) return;
+        if (!file) { preview.pause(); preview.removeAttribute("src"); preview.hidden = true; return; }
+        if (!file.type.startsWith("audio/") || file.size > 100 * 1024 * 1024) {
+            event.target.value = "";
+            recordingStatus.textContent = "Choose an audio file under 100 MB.";
+            return;
+        }
+        if (voiceTrackUrl) URL.revokeObjectURL(voiceTrackUrl);
+        voiceTrackUrl = URL.createObjectURL(file);
+        preview.src = voiceTrackUrl;
+        preview.hidden = false;
+        recordingStatus.textContent = `Voice track ready: ${file.name}`;
+    });
     document.getElementById("aethraStudioExport")?.addEventListener("click", exportScene);
     document.getElementById("aethraStudioSave")?.addEventListener("click", saveProject);
     copyCodeButton?.addEventListener("click", async () => {

@@ -942,7 +942,7 @@
                                                 <textarea id="aethraStudioChatInput" rows="2" placeholder="Describe a scene, character, reaction, or animation…" aria-label="Message AETHRA Game or Anime Studio"></textarea>
                                                 <button id="aethraStudioChatSend" type="button" aria-label="Send Studio chat message">➤</button>
                                             </div>
-                                            <p class="aethra-studio-capability-note">AI model generation, speech generation and automatic lip-sync need providers that are not configured in this project.</p>
+                                            <p class="aethra-studio-capability-note">AETHRA gives supportive anime feedback. Add a recorded voice track in Scene Tools to record it with the viewport and simple audio-driven mouth movement. AI voice generation and phoneme-accurate lip-sync need connected providers.</p>
                                         </aside>
                                         <section class="aethra-studio-workspace-info" data-studio-panel="Viewer" hidden aria-label="Model viewer">
                                             <header><strong>Model Viewer</strong><span>Imported model inspection</span></header>
@@ -1044,7 +1044,9 @@
                                         </section>
                                         <section class="aethra-studio-dock-panel aethra-studio-record-panel" aria-label="Anime recording and export">
                                             <header><strong>Scene Tools</strong><span>Current workspace</span></header>
-                                            <p>Recording captures only the 3D scene canvas, not your screen, chat, or other apps.</p>
+                                            <p>Record the 3D scene. Add a voice file for audio and simple mouth movement on procedural characters. MP4 is used when this browser supports it; otherwise the recording downloads as WebM.</p>
+                                            <label class="aethra-studio-file-action">Add voice track<input id="aethraStudioVoiceTrack" type="file" accept="audio/*"></label>
+                                            <audio id="aethraStudioVoicePreview" controls hidden></audio>
                                             <div class="aethra-studio-dock-buttons">
                                                 <button id="aethraStudioRecord" type="button">● Record Scene</button>
                                                 <button id="aethraStudioExport" type="button">Export GLB</button>
