@@ -415,6 +415,51 @@ export function createAethraStudioWorkspace({
         return entry;
     }
 
+    function addOutlineMesh() {
+        const input = document.getElementById("aethraStudioOutlinePoints");
+        const rawPoints = input?.value.split(";").map((pair) => pair.split(",").map(Number));
+        if (!rawPoints || rawPoints.length < 3 || rawPoints.length > 32 || rawPoints.some((pair) => pair.length !== 2 || pair.some((value) => !Number.isFinite(value) || Math.abs(value) > 20))) {
+            setStatus("Enter 3–32 valid x,z points, separated by semicolons, to build an outline mesh.");
+            return;
+        }
+        const points = rawPoints.map(([x, z]) => new BABYLON.Vector3(x, 0, z));
+        const entry = addSceneObject("plane", "Outline mesh");
+        entry.root.getChildMeshes().forEach((mesh) => mesh.dispose());
+        const mesh = new BABYLON.Mesh(`${entry.id}-outline`, scene);
+        const positions = points.flatMap((point) => [point.x, point.y, point.z]);
+        const indices = [];
+        for (let index = 1; index < points.length - 1; index += 1) indices.push(0, index, index + 1);
+        const normals = [];
+        BABYLON.VertexData.ComputeNormals(positions, indices, normals);
+        const vertexData = new BABYLON.VertexData();
+        vertexData.positions = positions;
+        vertexData.indices = indices;
+        vertexData.normals = normals;
+        vertexData.applyToMesh(mesh);
+        mesh.parent = entry.root;
+        mesh.material = makeMaterial(`${entry.id}-outline-material`, entry.color);
+        mesh.isPickable = true;
+        mesh.metadata = {studioObjectId: entry.id};
+        entry.kind = "outline-mesh";
+        setStatus(`Built ${points.length}-point outline mesh. The point order should trace a convex shape.`);
+    }
+
+    function setSelectedWireDisplay(enabled) {
+        const entry = selectedId ? objects.get(selectedId) : null;
+        if (!entry) {
+            setStatus("Select a mesh first, then add or remove its wire display.");
+            return;
+        }
+        entry.root.getChildMeshes().forEach((mesh) => {
+            if (enabled) {
+                mesh.enableEdgesRendering();
+                mesh.edgesWidth = 1.5;
+                mesh.edgesColor = new BABYLON.Color4(0.65, 0.48, 1, 0.95);
+            } else if (mesh.edgesRenderer) mesh.disableEdgesRendering();
+        });
+        setStatus(enabled ? `Wire display added to ${entry.name}.` : `Wire display removed from ${entry.name}.`);
+    }
+
     function findEntryForMesh(mesh) {
         if (!mesh) return null;
         const id = mesh.metadata?.studioObjectId;
@@ -827,6 +872,25 @@ export function createAethraStudioWorkspace({
         setStatus(`${entry.name} is ready for basic reactions and animation. Imported GLB skeleton weights are preserved, not re-authored.`);
     }
 
+    function downloadRigDescription() {
+        const entry = selectedId ? objects.get(selectedId) : null;
+        if (!entry?.rigReady || !entry.rig) {
+            setStatus("Prepare a procedural character first, then download its rig project.");
+            return;
+        }
+        const vector = (value) => value ? {x: value.x, y: value.y, z: value.z} : null;
+        const data = {
+            format: "aethra-rig-project",
+            version: 1,
+            note: "Procedural pivot rig project. This file is not a skinned FBX or GLB character.",
+            character: {name: entry.name, kind: entry.kind},
+            pivots: Object.entries(entry.rig).map(([name, node]) => ({name, position: vector(node.position), rotation: vector(node.rotation)})),
+            actions: ["wave", "walk", "attack"]
+        };
+        downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}), `${entry.name.replace(/[^a-z0-9_-]+/gi, "-").toLowerCase() || "character"}.rig.json`);
+        setStatus("Rig project downloaded as JSON. It contains the editable pivot rig setup, not a skinned 3D model.");
+    }
+
     function importModel(file) {
         const extension = file?.name.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase();
         if (!file || !["glb", "gltf", "obj", "stl", "babylon"].includes(extension)) {
@@ -966,9 +1030,11 @@ export function createAethraStudioWorkspace({
     document.getElementById("aethraStudioViewerExport")?.addEventListener("click", exportScene);
     document.getElementById("aethraStudioExportCopy")?.addEventListener("click", exportScene);
     document.getElementById("aethraStudioSaveCopy")?.addEventListener("click", saveProject);
-    document.getElementById("aethraStudioAddWire")?.addEventListener("click", () => { const input = document.getElementById("aethraStudioDisplayMode"); if (input) { input.value = "solid-wire"; input.dispatchEvent(new Event("change")); } });
-    document.getElementById("aethraStudioRemoveWire")?.addEventListener("click", () => { const input = document.getElementById("aethraStudioDisplayMode"); if (input) { input.value = "solid"; input.dispatchEvent(new Event("change")); } });
+    document.getElementById("aethraStudioAddWire")?.addEventListener("click", () => setSelectedWireDisplay(true));
+    document.getElementById("aethraStudioRemoveWire")?.addEventListener("click", () => setSelectedWireDisplay(false));
+    document.getElementById("aethraStudioBuildOutline")?.addEventListener("click", addOutlineMesh);
     document.getElementById("aethraStudioRigDetailButton")?.addEventListener("click", createSimpleRig);
+    document.getElementById("aethraStudioRigDownload")?.addEventListener("click", downloadRigDescription);
     document.getElementById("aethraStudioQuickRig")?.addEventListener("click", () => {
         const nameInput = document.getElementById("aethraStudioQuickRigName");
         const name = nameInput?.value.trim() || "My Character";

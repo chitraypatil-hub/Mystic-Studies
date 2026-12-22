@@ -66,3 +66,15 @@ test("editor route, modes, workspace panels, and referenced DOM IDs are connecte
     assert.match(appScript, /creatorHubPage"\)\?\.append\(aethraCreatorPanel\)/);
     assert.match(studioModule, /targetPage\.append\(layout\)/);
 });
+
+test("mesh wires, outline builder, and rig project download are wired to controls", () => {
+    for (const id of ["aethraStudioOutlinePoints", "aethraStudioBuildOutline", "aethraStudioAddWire", "aethraStudioRemoveWire", "aethraStudioRigDownload"]) {
+        assert.ok(html.includes(`id="${id}"`), `${id} exists`);
+        assert.ok(studioModule.includes(`getElementById("${id}")`), `${id} has a handler`);
+    }
+    assert.match(studioModule, /setSelectedWireDisplay\(true\)/);
+    assert.match(studioModule, /setSelectedWireDisplay\(false\)/);
+    assert.match(studioModule, /VertexData\.ComputeNormals/);
+    assert.match(studioModule, /aethra-rig-project/);
+    assert.match(studioModule, /not a skinned FBX or GLB character/);
+});
