@@ -966,10 +966,20 @@ export function createAethraStudioWorkspace({
     document.getElementById("aethraStudioViewerExport")?.addEventListener("click", exportScene);
     document.getElementById("aethraStudioExportCopy")?.addEventListener("click", exportScene);
     document.getElementById("aethraStudioSaveCopy")?.addEventListener("click", saveProject);
-    document.getElementById("aethraStudioMeshAdd")?.addEventListener("click", () => document.getElementById("aethraStudioCreateButton")?.click());
     document.getElementById("aethraStudioAddWire")?.addEventListener("click", () => { const input = document.getElementById("aethraStudioDisplayMode"); if (input) { input.value = "solid-wire"; input.dispatchEvent(new Event("change")); } });
     document.getElementById("aethraStudioRemoveWire")?.addEventListener("click", () => { const input = document.getElementById("aethraStudioDisplayMode"); if (input) { input.value = "solid"; input.dispatchEvent(new Event("change")); } });
     document.getElementById("aethraStudioRigDetailButton")?.addEventListener("click", createSimpleRig);
+    document.getElementById("aethraStudioQuickRig")?.addEventListener("click", () => {
+        const nameInput = document.getElementById("aethraStudioQuickRigName");
+        const name = nameInput?.value.trim() || "My Character";
+        try {
+            addSceneObject("character", name);
+            createSimpleRig();
+            setWorkspace("Rigging");
+        } catch (error) {
+            setStatus(error instanceof Error ? error.message : "Could not prepare that character.");
+        }
+    });
     document.getElementById("aethraStudioClipPlay")?.addEventListener("click", () => {
         const entry = selectedId ? objects.get(selectedId) : null;
         if (!entry?.animationGroups?.length) { setStatus("The selected model has no imported animation clips."); return; }

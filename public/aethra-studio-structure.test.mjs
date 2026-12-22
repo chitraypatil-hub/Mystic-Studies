@@ -44,6 +44,11 @@ test("editor route, modes, workspace panels, and referenced DOM IDs are connecte
     assert.ok(ids.includes("aethraStudioRailToggle"));
     assert.ok(ids.includes("aethraStudioCanvas"));
     assert.ok(ids.includes("aethraStudioLoadExample"));
+    assert.ok(ids.includes("aethraStudioQuickRig"));
+    assert.ok(ids.includes("aethraStudioQuickRigName"));
+    for (const shape of ["box", "sphere", "cylinder", "house", "tree"]) {
+        assert.ok(html.includes(`data-studio-create="${shape}"`), `${shape} quick action exists`);
+    }
     assert.ok(html.includes('data-studio-mode="Game Studio"'));
     assert.ok(html.includes('data-studio-mode="Anime Studio"'));
     assert.ok(html.includes('data-tooltip="AETHRA Creator Hub"'));

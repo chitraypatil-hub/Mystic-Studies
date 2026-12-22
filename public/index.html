@@ -952,17 +952,32 @@
                                             <button type="button" id="aethraStudioViewerExport">Export selected as GLB</button>
                                         </section>
                                         <section class="aethra-studio-workspace-info" data-studio-panel="Mesh Creator" hidden aria-label="Mesh creator">
-                                            <header><strong>Mesh Creator</strong><span>Scene objects and wire display</span></header>
-                                            <p>Select a procedural object to adjust its position, material colour, and transforms. Imported topology editing is not available in this editor yet.</p>
-                                            <div class="aethra-studio-wire-tools"><button id="aethraStudioAddWire" type="button">＋ Add wire display</button><button id="aethraStudioRemoveWire" type="button">− Remove wire display</button></div>
-                                            <button type="button" id="aethraStudioMeshAdd">＋ Add selected primitive</button>
-                                        </section>
+    <header><strong>Mesh Creator</strong><span>Build a shape, then move or resize it</span></header>
+    <p class="aethra-studio-quick-help">Choose a starter shape below. It appears selected in the 3D view, ready to move, rotate, resize, or recolour.</p>
+    <div class="aethra-studio-quick-actions" aria-label="Add a starter mesh">
+        <button type="button" data-studio-create="box">Add box</button>
+        <button type="button" data-studio-create="sphere">Add sphere</button>
+        <button type="button" data-studio-create="cylinder">Add cylinder</button>
+        <button type="button" data-studio-create="house">Build house</button>
+        <button type="button" data-studio-create="tree">Add tree</button>
+    </div>
+    <p class="aethra-studio-quick-help">For a see-through outline, choose Wireframe in Display. Choose Solid to return to the normal view.</p>
+    <div class="aethra-studio-wire-tools"><button id="aethraStudioAddWire" type="button">Add wire display</button><button id="aethraStudioRemoveWire" type="button">Remove wire display</button></div>
+</section>
                                         <section class="aethra-studio-workspace-info" data-studio-panel="Rigging" hidden aria-label="Character rigging">
-                                            <header><strong>Character Rigging</strong><span id="aethraStudioRigDetail">No character selected</span></header>
-                                            <p>Procedural characters use simple pivot controls for basic reactions. Imported skeletons can be inspected and preserved; automatic skinning and weight painting are not configured.</p>
-                                            <button type="button" id="aethraStudioRigDetailButton">Create procedural pivot hierarchy</button>
-                                            <div id="aethraStudioRigInfo" class="aethra-studio-model-details">Select a character to inspect rig data.</div>
-                                        </section>
+    <header><strong>Character Rigging</strong><span id="aethraStudioRigDetail">No character selected</span></header>
+    <p class="aethra-studio-quick-help">Start here to add a ready-to-animate sample character, or select a character already in your scene.</p>
+    <label class="aethra-studio-quick-name">Character name<input id="aethraStudioQuickRigName" type="text" maxlength="48" value="My Character"></label>
+    <button type="button" id="aethraStudioQuickRig">Create character and prepare rig</button>
+    <button type="button" id="aethraStudioRigDetailButton">Prepare selected character</button>
+    <div class="aethra-studio-quick-actions" aria-label="Try a character reaction">
+        <button type="button" data-studio-rig-action="wave">Try wave</button>
+        <button type="button" data-studio-rig-action="walk">Try walk</button>
+        <button type="button" data-studio-rig-action="attack">Try attack</button>
+    </div>
+    <p class="aethra-studio-quick-help">These sample rigs use simple pivots for basic poses. Imported skeletons can be inspected, but skinning and weight painting are not available here.</p>
+    <div id="aethraStudioRigInfo" class="aethra-studio-model-details">Select a character to inspect rig data.</div>
+</section>
                                         <section class="aethra-studio-workspace-info" data-studio-panel="Animation" hidden aria-label="Animation tools">
                                             <header><strong>Animation</strong><span>Scene clips</span></header>
                                             <p>Use procedural character reactions or play clips embedded in imported models. This workspace does not create or retarget weighted skeleton animation.</p>
