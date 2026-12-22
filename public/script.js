@@ -405,9 +405,8 @@ const aethraArchiveClose = document.getElementById("aethraArchiveClose");
 const aethraArchiveList = document.getElementById("aethraArchiveList");
 const aethraArchiveStatus = document.getElementById("aethraArchiveStatus");
 const aethraNewChat = document.getElementById("aethraNewChat");
-const aethraCreatorToggle = document.getElementById("aethraCreatorToggle");
 const aethraCreatorPanel = document.getElementById("aethraCreatorPanel");
-const aethraCreatorClose = document.getElementById("aethraCreatorClose");
+document.getElementById("creatorHubPage")?.append(aethraCreatorPanel);
 const aethraCreatorInput = document.getElementById("aethraCreatorInput");
 const aethraCreatorPreview = document.getElementById("aethraCreatorPreview");
 const aethraCreatorPreviewButton = document.getElementById("aethraCreatorPreviewButton");
@@ -490,13 +489,12 @@ const aethraPlusTools = [
 ];
 
 function setAethraCreatorOpen(open) {
-    if (!aethraCreatorPanel || !aethraCreatorToggle) return;
+    if (!aethraCreatorPanel) return;
     if (open && currentUser?.role !== "admin") {
-        appendExpandableTextMessage(aiMessages, "message-bubble-status aethra-message", "Creator Mode is restricted to the verified Mystic Studies administrator.");
+        appendExpandableTextMessage(aiMessages, "message-bubble-status aethra-message", "Creator Hub is restricted to the verified Mystic Studies administrator.");
         return;
     }
     aethraCreatorPanel.hidden = !open;
-    aethraCreatorToggle.setAttribute("aria-expanded", String(open));
     if (!open && document.getElementById("aethraPage")?.classList.contains("active-page")) {
         document.querySelectorAll(".nav-button[data-page=\"aethraPage\"]").forEach((button) => {
             button.classList.toggle("active-nav", !button.hasAttribute("data-open-creator-hub"));
@@ -512,11 +510,6 @@ function setAethraCreatorOpen(open) {
 }
 
 function setAethraCreatorScreen(screenName) {
-    if (screenName === "studio" && isAethraMobileDevice()) {
-        setAethraCreatorScreen("dashboard");
-        if (aethraCreatorMobileNotice) aethraCreatorMobileNotice.hidden = false;
-        return;
-    }
     if (aethraCreatorMobileNotice) aethraCreatorMobileNotice.hidden = true;
     document.querySelectorAll("[data-creator-view]").forEach((screen) => {
         const active = screen.dataset.creatorView === screenName;
@@ -556,7 +549,7 @@ function detectAethraStudioPerformance() {
     if (aethraStudioStatus) {
         aethraStudioStatus.textContent = `${tier} profile detected. This is the interactive Studio hub preview; 3D editing, rendering, and project export are not connected yet.`;
     }
-    console.info("AETHRA Creator Studio performance profile:", tier);
+    console.info("AETHRA Studio performance profile:", tier);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     aethraStudioPerformanceChecked = true;
 }
@@ -601,7 +594,7 @@ async function localCompanionRequest(path, {method = "GET", body, needsSession =
         throw new Error("Open http://localhost:4173 while the local companion is running.");
     }
     if (needsSession && !aethraCreatorCompanionToken) {
-        throw new Error("Pair Creator Mode with the one-time code shown in your terminal.");
+        throw new Error("Pair Creator Hub with the one-time code shown in your terminal.");
     }
     const headers = {"Accept": "application/json"};
     if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -896,19 +889,6 @@ aethraStudioWorkspace = createAethraStudioWorkspace({
     conversation: aethraStudioConversation
 });
 
-const aethraStudioScreen = document.querySelector(".aethra-studio-screen");
-const aethraStudioPage = document.getElementById("studioPage");
-if (aethraStudioScreen && aethraStudioPage) {
-    aethraStudioScreen.removeAttribute("data-creator-view");
-    aethraStudioScreen.hidden = false;
-    aethraStudioScreen.classList.add("is-active");
-    aethraStudioPage.replaceChildren(aethraStudioScreen);
-}
-
-aethraCreatorToggle?.addEventListener("click", () => {
-    setAethraCreatorOpen(aethraCreatorPanel?.hidden !== false);
-});
-aethraCreatorClose?.addEventListener("click", () => setAethraCreatorOpen(false));
 document.querySelectorAll("[data-creator-screen]").forEach((button) => {
     button.addEventListener("click", () => setAethraCreatorScreen(button.dataset.creatorScreen));
 });
@@ -2184,7 +2164,7 @@ function buildAethraToolPrompt(text, tool = null) {
         "/convert": "Convert the supplied content into the requested format.",
         "/compare": "Compare the supplied items using clear criteria.",
         "/research": "Answer from available knowledge. Do not claim to have searched the web.",
-        "/creator": "Prepare a safe administrator-only implementation proposal for AETHRA Creator Mode PRO MAX. Keep it distinct from AETHRA Creator Studio. Inspect existing event listeners and HTML IDs, preserve Firebase security and existing features, list affected files and tests, and require explicit confirmation before publishing.",
+        "/creator": "Prepare a safe administrator-only implementation proposal for AETHRA Creator Hub PRO MAX. Keep it distinct from AETHRA Game Studio and AETHRA Anime Studio. Inspect existing event listeners and HTML IDs, preserve Firebase security and existing features, list affected files and tests, and require explicit confirmation before publishing.",
         "/link": "Create a webpage or link structure for the request.",
         "/run": "Create a small runnable program for the request.",
         deepsearch: "Give a detailed, multi-layered explanation. Separate established facts, uncertainty, and examples. Do not claim live web research.",
@@ -4238,7 +4218,6 @@ onAuthStateChanged(auth, async (user) => {
     if (!user) {
         stopMemberAccessListener?.();
         stopMemberAccessListener = null;
-        if (aethraCreatorToggle) aethraCreatorToggle.hidden = true;
         setAethraCreatorOpen(false);
         activeAethraChatId = null;
         activeAethraChatOwner = null;
@@ -4470,11 +4449,7 @@ function updateUserDisplay() {
     document.querySelectorAll(".account-menu-name").forEach((element) => {
         element.textContent = currentUser.name || "Your account";
     });
-    if (aethraCreatorToggle) {
-        aethraCreatorToggle.hidden = currentUser.role !== "admin";
-        aethraCreatorToggle.setAttribute("aria-expanded", "false");
-    }
-    document.querySelectorAll("[data-admin-studio]").forEach((button) => {
+document.querySelectorAll("[data-admin-studio]").forEach((button) => {
         button.hidden = currentUser.role !== "admin";
     });
 
@@ -4504,6 +4479,7 @@ navigationButtons.forEach((button) => {
             });
         } else if (pageId === "aethraPage" && aethraCreatorPanel?.hidden === false) setAethraCreatorOpen(false);
         if (button.dataset.studioMode) {
+            setAethraCreatorScreen("studio");
             aethraStudioWorkspace?.setMode(button.dataset.studioMode);
             aethraStudioWorkspace?.open();
             detectAethraStudioPerformance();
@@ -4519,13 +4495,13 @@ navigationButtons.forEach((button) => {
 ========================================================= */
 
 function showPage(pageId) {
-    if (pageId === "studioPage" && currentUser?.role !== "admin") {
+    if (["gameStudioPage", "animeStudioPage", "creatorHubPage"].includes(pageId) && currentUser?.role !== "admin") {
         alert("Administrator access is required to open AETHRA Studio.");
         return;
     }
     if (pageId !== "chatPage") chatPage?.classList.remove("is-chat-open");
-    if (pageId !== "aethraPage" && aethraCreatorPanel) setAethraCreatorOpen(false);
-    if (pageId !== "studioPage") aethraStudioWorkspace?.close();
+    if (pageId !== "creatorHubPage" && aethraCreatorPanel) setAethraCreatorOpen(false);
+    if (!["gameStudioPage", "animeStudioPage"].includes(pageId)) aethraStudioWorkspace?.close();
     if (pageId === "revokedAccessPage" && currentUser?.role !== "admin") {
         alert("Administrator access is required to view removed accounts.");
         return;

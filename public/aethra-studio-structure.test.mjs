@@ -38,7 +38,10 @@ test("editor route, modes, workspace panels, and referenced DOM IDs are connecte
     assert.deepEqual(duplicates, []);
     const routes = [...html.matchAll(/data-page="([^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual([...new Set(routes.filter((route) => !ids.includes(route)))], []);
-    assert.ok(ids.includes("studioPage"));
+    assert.ok(ids.includes("creatorHubPage"));
+    assert.ok(ids.includes("gameStudioPage"));
+    assert.ok(ids.includes("animeStudioPage"));
+    assert.ok(ids.includes("aethraStudioRailToggle"));
     assert.ok(ids.includes("aethraStudioCanvas"));
     assert.ok(ids.includes("aethraStudioLoadExample"));
     assert.ok(html.includes('data-studio-mode="Game Studio"'));
@@ -55,6 +58,6 @@ test("editor route, modes, workspace panels, and referenced DOM IDs are connecte
     const appReferencedIds = [...appScript.matchAll(/getElementById\("([^"]+)"\)/g)].map((match) => match[1]);
     assert.deepEqual([...new Set(appReferencedIds.filter((id) => !ids.includes(id)))], []);
     assert.match(studioModule, /setWorkspace\("Conversation"\);\s*chatInput\.value = example\.prompt;/);
-    assert.match(appScript, /aethraStudioScreen\.removeAttribute\("data-creator-view"\)/);
-    assert.match(appScript, /aethraStudioPage\.replaceChildren\(aethraStudioScreen\)/);
+    assert.match(appScript, /creatorHubPage"\)\?\.append\(aethraCreatorPanel\)/);
+    assert.match(studioModule, /targetPage\.append\(layout\)/);
 });

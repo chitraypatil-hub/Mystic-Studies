@@ -72,6 +72,7 @@ export function createAethraStudioWorkspace({
     let requestInProgress = false;
     let currentMode = "Game Studio";
     const studioHistories = {"Game Studio": [], "Anime Studio": []};
+    const studioWorkspaces = {"Game Studio": "Scene", "Anime Studio": "Scene"};
     let currentTransform = "position";
     let viewportQuality = "medium";
     let assetFilter = "all";
@@ -126,6 +127,7 @@ export function createAethraStudioWorkspace({
 
     function setWorkspace(name) {
         const layout = document.querySelector(".aethra-studio-screen");
+        studioWorkspaces[currentMode] = name;
         const viewport = document.querySelector(".aethra-studio-viewport-panel");
         const panelName = name === "Hierarchy" ? "Assets" : name;
         layout?.setAttribute("data-workspace", panelName);
@@ -146,20 +148,30 @@ export function createAethraStudioWorkspace({
     }
 
     function setMode(mode) {
+        const previousLayout = document.querySelector(".aethra-studio-screen");
+        studioWorkspaces[currentMode] = previousLayout?.dataset.workspace || studioWorkspaces[currentMode];
         currentMode = mode === "Anime Studio" ? "Anime Studio" : "Game Studio";
         document.querySelectorAll("[data-studio-mode]").forEach((tab) => {
             tab.classList.toggle("is-active", tab.dataset.studioMode === currentMode);
         });
         document.querySelectorAll("[data-admin-studio][data-studio-mode]").forEach((button) => {
-            button.classList.toggle("active-nav", document.getElementById("studioPage")?.classList.contains("active-page") && button.dataset.studioMode === currentMode);
+            const pageId = currentMode === "Anime Studio" ? "animeStudioPage" : "gameStudioPage";
+            button.classList.toggle("active-nav", document.getElementById(pageId)?.classList.contains("active-page") && button.dataset.studioMode === currentMode);
         });
         for (const entry of objects.values()) entry.root.setEnabled(entry.mode === currentMode);
         if (selectedId && objects.get(selectedId)?.mode !== currentMode) selectObject(null);
         refreshAssets();
         const layout = document.querySelector(".aethra-studio-screen");
+        const targetPage = document.getElementById(currentMode === "Anime Studio" ? "animeStudioPage" : "gameStudioPage");
+        if (layout && targetPage && layout.parentElement !== targetPage) targetPage.append(layout);
         if (layout) layout.dataset.mode = currentMode.toLowerCase().replace(/\s+/g, "-");
+        const modeLabel = document.getElementById("aethraStudioModeLabel");
+        const title = document.getElementById("aethraStudioWorkspaceTitle");
+        if (modeLabel) modeLabel.textContent = currentMode === "Anime Studio" ? "ANIMATION PRODUCTION WORKSPACE" : "GAME PRODUCTION WORKSPACE";
+        if (title) title.textContent = `AETHRA ${currentMode}`;
         if (layout?.dataset.workspace === "Conversation") renderStudioHistory();
         if (layout?.dataset.workspace === "Director") syncProductionMode();
+        setWorkspace(studioWorkspaces[currentMode]);
         setStatus(`${currentMode} selected. Recording, when started, captures only the scene canvas.`);
     }
 
@@ -255,7 +267,7 @@ export function createAethraStudioWorkspace({
 
     function buildFirstScenePreview() {
         const first = productionPlan?.scenes?.[0];
-        if (!first || !engine) { setStatus("Open Creator Studio before building the preview."); return; }
+        if (!first || !engine) { setStatus("Open a studio before building the preview."); return; }
         const role = productionPlan.mode === "Anime Studio" ? "anime" : "game";
         const groupName = `${productionPlan.title.slice(0, 22)} · ${first.title.slice(0, 22)}`;
         const place = /forest|tree|woods/i.test(first.summary) ? "tree" : /village|city|station|house|town/i.test(first.summary) ? "house" : "island";
@@ -455,7 +467,7 @@ export function createAethraStudioWorkspace({
 
     function createScene() {
         if (!window.BABYLON) {
-            setStatus("The Babylon.js engine did not load. Check the connection and reload Creator Studio.");
+            setStatus("The Babylon.js engine did not load. Check the connection and reload this studio.");
             return false;
         }
         try {
@@ -490,7 +502,7 @@ export function createAethraStudioWorkspace({
             setStatus("Scene ready. Add an object or ask AETHRA to create something from your prompt.");
             return true;
         } catch (error) {
-            console.error("Could not initialize Babylon.js Creator Studio:", error);
+            console.error("Could not initialize the Babylon.js studio:", error);
             setStatus(`Could not initialize the scene: ${error instanceof Error ? error.message : "Babylon.js is unavailable."}`);
             return false;
         }
@@ -876,8 +888,9 @@ export function createAethraStudioWorkspace({
     document.querySelectorAll("[data-studio-tool]").forEach((button) => button.addEventListener("click", () => setWorkspace(button.dataset.studioTool || "Scene")));
     document.getElementById("aethraStudioRailToggle")?.addEventListener("click", (event) => {
         const collapsed = document.querySelector(".aethra-studio-screen")?.classList.toggle("is-rail-collapsed");
-        event.currentTarget.textContent = collapsed ? "▸" : "◂";
-        event.currentTarget.setAttribute("aria-label", collapsed ? "Expand workspace navigation" : "Collapse workspace navigation");
+        event.currentTarget.textContent = "☰";
+        event.currentTarget.setAttribute("aria-label", collapsed ? "Open tools menu" : "Close tools menu");
+        event.currentTarget.title = collapsed ? "Open tools menu" : "Close tools menu";
         requestAnimationFrame(() => engine?.resize());
     });
     document.querySelectorAll("[data-studio-view]").forEach((button) => button.addEventListener("click", () => {

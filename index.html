@@ -237,13 +237,13 @@
                     ✨ <span>AETHRA AI</span>
                 </button>
 
-                <button class="nav-button" data-page="aethraPage" data-open-creator-hub="true" data-admin-studio="true" data-tooltip="AETHRA Creator Hub" aria-label="AETHRA Creator Hub" hidden>
+                <button class="nav-button" data-page="creatorHubPage" data-open-creator-hub="true" data-admin-studio="true" data-tooltip="AETHRA Creator Hub" aria-label="AETHRA Creator Hub" hidden>
                     <img class="app-nav-image-icon" src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true"> <span>Creator Hub</span>
                 </button>
-                <button class="nav-button" data-page="studioPage" data-studio-mode="Game Studio" data-admin-studio="true" data-tooltip="AETHRA Game Studio" aria-label="AETHRA Game Studio" hidden>
+                <button class="nav-button" data-page="gameStudioPage" data-studio-mode="Game Studio" data-admin-studio="true" data-tooltip="AETHRA Game Studio" aria-label="AETHRA Game Studio" hidden>
                     <span class="app-nav-system-icon" aria-hidden="true">🎮</span> <span>Game Studio</span>
                 </button>
-                <button class="nav-button" data-page="studioPage" data-studio-mode="Anime Studio" data-admin-studio="true" data-tooltip="AETHRA Anime Studio" aria-label="AETHRA Anime Studio" hidden>
+                <button class="nav-button" data-page="animeStudioPage" data-studio-mode="Anime Studio" data-admin-studio="true" data-tooltip="AETHRA Anime Studio" aria-label="AETHRA Anime Studio" hidden>
                     <span class="app-nav-system-icon app-nav-anime-icon" aria-hidden="true">✦</span> <span>Anime Studio</span>
                 </button>
                 <button class="nav-button" data-page="settingsPage" data-tooltip="Settings" aria-label="Settings">
@@ -749,31 +749,25 @@
                         </button>
                         <img class="aethra-brand-icon" src="./icons/AETHRA%20AI.png" alt="" aria-hidden="true">
                         <strong>AETHRA</strong>
-                        <button id="aethraCreatorToggle" class="aethra-creator-toggle" type="button" aria-label="Open AETHRA Creator Mode" aria-controls="aethraCreatorPanel" aria-expanded="false" title="Creator Mode" hidden>
-                            <img src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true">
-                            <span class="aethra-creator-label">Creator Mode</span>
-                        </button>
                         <button id="aethraNewChat" class="aethra-new-chat" type="button" aria-label="Start a new AETHRA chat" title="New chat">＋</button>
                     </header>
-                    <section id="aethraCreatorPanel" class="aethra-creator-panel" role="dialog" aria-modal="true" aria-labelledby="aethraCreatorTitle" hidden>
+                    <section id="aethraCreatorPanel" class="aethra-creator-panel" role="region" aria-labelledby="aethraCreatorTitle" hidden>
                         <header class="aethra-creator-header">
                             <img class="aethra-creator-mark" src="./assets/creator/aethra-creator-hub.png" alt="" aria-hidden="true">
                             <div>
-                                <strong id="aethraCreatorTitle">AETHRA CREATOR MODE</strong>
+                                <strong id="aethraCreatorTitle">AETHRA CREATOR HUB</strong>
                                 <span>Ultimate Administrator Command Centre</span>
                             </div>
                             <span class="aethra-creator-session">● ADMIN SESSION</span>
-                            <button id="aethraCreatorClose" type="button" aria-label="Close Creator Mode">×</button>
                         </header>
                         <div class="aethra-creator-workspace">
-                            <nav class="aethra-creator-nav" aria-label="Creator Mode workspace">
+                            <nav class="aethra-creator-nav" aria-label="Creator Hub workspace">
                                 <button type="button" data-creator-screen="dashboard" class="is-active" aria-label="Dashboard" title="Dashboard">✦ <span>Dashboard</span></button>
                                 <button type="button" data-creator-screen="conversation" aria-label="Creator Conversation" title="Creator Conversation">☏ <span>Creator Conversation</span></button>
                             </nav>
                             <div class="aethra-creator-content">
-                                <section data-creator-view="dashboard" class="aethra-creator-screen is-active" aria-label="Creator Mode dashboard">
+                                <section data-creator-view="dashboard" class="aethra-creator-screen is-active" aria-label="Creator Hub dashboard">
                                     <div class="aethra-creator-dashboard-hero">
-                                        <img src="./assets/creator/creator-mode-dashboard.jpeg" alt="AETHRA Creator Mode PRO MAX dashboard reference">
                                         <div>
                                             <span>ADMINISTRATOR COMMAND CENTRE</span>
                                             <h2>Plan, preview, and improve Mystic Studies</h2>
@@ -784,7 +778,7 @@
                                     <div class="aethra-creator-dashboard-cards">
                                         <button type="button" data-creator-screen="conversation"><strong>✧ Creator Conversation</strong><span>Chat with AETHRA about a change</span></button>
                                     </div>
-                                    <div id="aethraCreatorMobileNotice" class="aethra-creator-mobile-notice" role="status" hidden>AETHRA Creator Mode works on mobile. AETHRA Creator Studio's 3D workspace is for laptops and desktops.</div>
+                                    <div id="aethraCreatorMobileNotice" class="aethra-creator-mobile-notice" role="status" hidden>AETHRA Creator Hub works on mobile. AETHRA Game and Anime Studio workspaces are ready for laptops and desktops.</div>
                                     <div class="aethra-creator-disclaimer">Proposals are AI-generated previews. They do not modify files or deploy the website.</div>
                                 </section>
                                 <section data-creator-view="conversation" class="aethra-creator-screen" aria-label="Creator conversation" hidden>
@@ -799,8 +793,8 @@
                                         <button type="button" data-creator-action="Preview">Preview</button>
                                     </div>
                                     <div class="aethra-creator-composer">
-                                        <textarea id="aethraCreatorInput" rows="2" placeholder="Describe the change you want..." aria-label="Message AETHRA Creator Mode"></textarea>
-                                        <button id="aethraCreatorSend" type="button" aria-label="Send Creator Mode request">➤</button>
+                                        <textarea id="aethraCreatorInput" rows="2" placeholder="Describe the change you want..." aria-label="Message AETHRA Creator Hub"></textarea>
+                                        <button id="aethraCreatorSend" type="button" aria-label="Send Creator Hub request">➤</button>
                                     </div>
                                     <section class="aethra-local-companion" aria-label="Local code approval workflow">
                                         <header><strong>Local code companion</strong><span>Changes stay local until you approve them.</span></header>
@@ -836,19 +830,16 @@
                                         <button id="aethraCreatorDeployButton" type="button" class="aethra-creator-primary" disabled>DEPLOY LIVE WEBSITE</button>
                                     </div>
                                 </section>
-                                <section data-creator-view="studio" class="aethra-creator-screen aethra-studio-screen" aria-label="AETHRA Creator Studio" hidden>
+                                <section data-creator-view="studio" class="aethra-creator-screen aethra-studio-screen is-rail-collapsed" aria-label="AETHRA Game or Anime Studio" hidden>
                                     <header class="aethra-studio-header">
-                                        <div class="aethra-studio-title"><img src="./assets/creator/creator-studio-hub-symbol.png" alt="" aria-hidden="true"><div><span>3D GAME · ANIME · ANIMATION HUB</span><h2>AETHRA Creator Studio</h2></div></div>
+                                        <div class="aethra-studio-title"><img src="./assets/creator/creator-studio-hub-symbol.png" alt="" aria-hidden="true"><div><span id="aethraStudioModeLabel">GAME PRODUCTION WORKSPACE</span><h2 id="aethraStudioWorkspaceTitle">AETHRA Game Studio</h2></div></div>
                                         <div class="aethra-studio-header-controls">
-                                            <div class="aethra-studio-tabs" role="tablist" aria-label="Creator Studio modes">
-                                                <button type="button" class="is-active" data-studio-mode="Game Studio">Game Studio</button>
-                                                <button type="button" data-studio-mode="Anime Studio">Anime Studio</button>
-                                            </div>
+                                            <span class="aethra-studio-mode-label">Game Studio</span>
                                             <span id="aethraCreatorPerformanceTier" class="aethra-creator-performance-tier">Performance: checking</span>
                                             <span class="aethra-studio-connected"><i aria-hidden="true"></i> Connected: Firebase</span>
                                         </div>
                                     </header>
-                                    <nav class="aethra-studio-top-tabs" aria-label="Studio panels">
+                                    <nav class="aethra-studio-top-tabs" aria-label="Studio panels" hidden>
                                         <button type="button" class="is-active" data-studio-tool="Scene">3D Viewport</button>
                                         <button type="button" data-studio-tool="Assets">Asset Library</button>
                                         <button type="button" data-studio-tool="Animation">Animation Timeline</button>
@@ -857,6 +848,7 @@
                                     </nav>
                                     <div class="aethra-studio-workspace">
                                         <nav class="aethra-studio-tool-rail" aria-label="Studio workspaces">
+                                            <button type="button" id="aethraStudioRailToggle" class="aethra-studio-rail-toggle" aria-label="Open tools menu" title="Open tools menu">☰</button>
                                             <button type="button" class="is-active" data-studio-tool="Scene" aria-pressed="true" title="Scene">⌂<span>Scene</span></button>
                                             <button type="button" data-studio-tool="Conversation" aria-pressed="false" title="Conversation">☏<span>Chat</span></button>
                                             <button type="button" data-studio-tool="Viewer" aria-pressed="false" title="Viewer">◉<span>Viewer</span></button>
@@ -865,7 +857,6 @@
                                             <button type="button" data-studio-tool="Animation" aria-pressed="false" title="Animation">✧<span>Animate</span></button>
                                             <button type="button" data-studio-tool="Assets" aria-pressed="false" title="Assets">▤<span>Assets</span></button>
                                             <button type="button" data-studio-tool="Director" aria-pressed="false" title="Production Director">✦<span>Director</span></button>
-                                            <button type="button" id="aethraStudioRailToggle" class="aethra-studio-rail-toggle" aria-label="Collapse workspace navigation" title="Collapse navigation">◂</button>
                                         </nav>
                                         <section class="aethra-studio-viewport-panel" aria-label="Editable 3D scene">
                                             <div class="aethra-studio-viewport-toolbar">
@@ -948,7 +939,7 @@
                                                 <pre id="aethraStudioCode">Generated code guidance will appear here. It is never executed automatically.</pre>
                                             </div>
                                             <div class="aethra-creator-composer">
-                                                <textarea id="aethraStudioChatInput" rows="2" placeholder="Describe a scene, character, reaction, or animation…" aria-label="Message AETHRA Creator Studio"></textarea>
+                                                <textarea id="aethraStudioChatInput" rows="2" placeholder="Describe a scene, character, reaction, or animation…" aria-label="Message AETHRA Game or Anime Studio"></textarea>
                                                 <button id="aethraStudioChatSend" type="button" aria-label="Send Studio chat message">➤</button>
                                             </div>
                                             <p class="aethra-studio-capability-note">AI model generation, speech generation and automatic lip-sync need providers that are not configured in this project.</p>
@@ -1134,12 +1125,15 @@
                  SETTINGS PAGE
             ====================== -->
 
-            <div id="studioPage" class="page aethra-studio-app-page" aria-label="AETHRA Game and Anime Studio">
+            <div id="creatorHubPage" class="page aethra-creator-hub-page" aria-label="AETHRA Creator Hub"></div>
+            <div id="gameStudioPage" class="page aethra-studio-app-page" aria-label="AETHRA Game Studio">
                 <div class="aethra-studio-app-heading">
-                    <span>CREATION WORKSPACE</span>
-                    <strong>AETHRA Studio</strong>
-                    <p>Choose Game Studio or Anime Studio from the app bar.</p>
+                    <span>GAME PRODUCTION WORKSPACE</span>
+                    <strong>AETHRA Game Studio</strong>
                 </div>
+            </div>
+            <div id="animeStudioPage" class="page aethra-studio-app-page" aria-label="AETHRA Anime Studio">
+                <div class="aethra-studio-app-heading"><span>ANIMATION PRODUCTION WORKSPACE</span><strong>AETHRA Anime Studio</strong></div>
             </div>
             <div id="settingsPage" class="page">
 

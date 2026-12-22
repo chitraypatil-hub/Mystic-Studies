@@ -3601,7 +3601,7 @@ body.media-viewer-open { overflow:hidden; }
   .aethra-creator-panel.is-conversation .aethra-creator-content { padding:10px; }
   .aethra-creator-panel.is-conversation [data-creator-view="conversation"] { width:100%; }
   .aethra-creator-screen { gap:9px; }
-  .aethra-creator-dashboard-hero { position:relative; min-height:240px; grid-template-columns:minmax(0,1fr); background:linear-gradient(0deg,rgba(10,6,18,.98),rgba(10,6,18,.22)),url("./assets/creator/creator-mode-dashboard.jpeg") center 24%/cover; }
+  .aethra-creator-dashboard-hero { position:relative; min-height:240px; grid-template-columns:minmax(0,1fr); background:linear-gradient(0deg,rgba(10,6,18,.98),rgba(10,6,18,.22)),none; }
   .aethra-creator-dashboard-hero > img { display:none; }
   .aethra-creator-dashboard-hero > div { align-self:end; padding:16px; }
   .aethra-creator-dashboard-hero h2 { font-size:20px; }
@@ -3896,3 +3896,43 @@ body.media-viewer-open { overflow:hidden; }
 .aethra-studio-example-picker label { grid-column:1 / -1; color:#bfaed2; font-size:9px; font-weight:750; }
 .aethra-studio-example-picker select { min-width:0; min-height:29px; border:1px solid rgba(161,103,244,.34); border-radius:7px; padding:0 7px; color:#f7efff; background:#121021; font:inherit; font-size:10px; }
 .aethra-studio-example-picker button { min-height:29px; border:1px solid rgba(183,112,255,.45); border-radius:7px; padding:0 9px; color:#fff; background:linear-gradient(120deg,rgba(120,51,213,.62),rgba(45,22,82,.76)); cursor:pointer; font-size:10px; font-weight:750; }
+
+/* Separate Creator Hub and dedicated Game/Anime workspaces. */
+.aethra-creator-hub-page.active-page { display:flex; min-width:0; min-height:0; height:100%; overflow:hidden; padding:0; }
+.aethra-creator-hub-page #aethraCreatorPanel { position:relative; inset:auto; width:100%; min-width:0; min-height:0; flex:1; border-radius:0; }
+.aethra-creator-dashboard-hero { grid-template-columns:minmax(0,1fr); min-height:190px; }
+.aethra-creator-dashboard-hero > div { max-width:850px; padding:clamp(20px,4vw,48px); }
+.aethra-creator-dashboard-hero h2 { font-size:clamp(22px,2.3vw,36px); }
+.aethra-creator-dashboard-hero p { max-width:680px; font-size:clamp(13px,1vw,16px); }
+.aethra-studio-app-page.active-page { display:flex; min-width:0; min-height:0; height:100%; overflow:hidden; padding:0; }
+.aethra-studio-app-page > .aethra-studio-screen { display:flex!important; width:100%; height:100%; min-width:0; min-height:0; flex:1; gap:8px; padding:clamp(8px,1vw,16px); }
+.aethra-studio-app-page .aethra-studio-header { min-height:64px; }
+.aethra-studio-app-page .aethra-studio-header-controls { margin-right:0; }
+.aethra-studio-mode-label { color:#e6d6ff; font-size:12px; font-weight:800; }
+.aethra-studio-top-tabs { display:none!important; }
+.aethra-studio-workspace,.aethra-studio-screen[data-workspace="Scene"] .aethra-studio-workspace,
+.aethra-studio-screen[data-workspace="Viewer"] .aethra-studio-workspace,
+.aethra-studio-screen[data-workspace="Mesh Creator"] .aethra-studio-workspace,
+.aethra-studio-screen[data-workspace="Rigging"] .aethra-studio-workspace,
+.aethra-studio-screen[data-workspace="Animation"] .aethra-studio-workspace,
+.aethra-studio-screen[data-workspace="Assets"] .aethra-studio-workspace { grid-template-columns:46px minmax(0,3fr) minmax(260px,2fr)!important; gap:10px; }
+.aethra-studio-screen.is-rail-collapsed .aethra-studio-workspace { grid-template-columns:46px minmax(0,3fr) minmax(260px,2fr)!important; }
+.aethra-studio-screen:not(.is-rail-collapsed) .aethra-studio-workspace { grid-template-columns:minmax(170px,1fr) minmax(0,3fr) minmax(260px,2fr)!important; }
+.aethra-studio-tool-rail { position:relative; z-index:4; gap:5px; padding:6px; }
+.aethra-studio-tool-rail .aethra-studio-rail-toggle { min-height:42px; margin:0 0 3px; font-size:21px; }
+.aethra-studio-screen.is-rail-collapsed .aethra-studio-tool-rail button:not(.aethra-studio-rail-toggle) { display:none; }
+.aethra-studio-screen:not(.is-rail-collapsed) .aethra-studio-tool-rail { overflow:auto; }
+.aethra-studio-app-page .aethra-studio-viewport-panel { min-width:0; min-height:0; }
+.aethra-studio-app-page .aethra-studio-dock { min-height:clamp(145px,22vh,220px); grid-template-columns:repeat(4,minmax(0,1fr)); }
+.aethra-studio-app-page .aethra-studio-dock-panel { min-width:0; }
+.aethra-studio-app-page .aethra-studio-scene-sidebar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:900px) and (min-width:761px) {
+  .aethra-studio-screen:not(.is-rail-collapsed) .aethra-studio-workspace { grid-template-columns:150px minmax(0,3fr) minmax(230px,2fr)!important; }
+  .aethra-studio-app-page .aethra-studio-dock { min-height:160px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .aethra-creator-hub-page.active-page { overflow:auto; }
+  .aethra-creator-hub-page #aethraCreatorPanel { min-height:calc(100dvh - 30px); }
+  .aethra-studio-app-page.active-page { overflow:auto; }
+  .aethra-studio-app-page > .aethra-studio-screen { min-width:760px; min-height:720px; }
+}
