@@ -197,8 +197,27 @@
 
             <div class="sidebar-logo">
 
-                <div class="small-logo">
+                <div class="sidebar-theme-anchor">
+                <button type="button" class="small-logo sidebar-theme-trigger" aria-label="Choose app background colour" aria-expanded="false" aria-controls="sidebarThemeMenu" title="Choose app background colour">
                     <img src="./icons/mystic-official-192.png" alt="" aria-hidden="true">
+                </button>
+                <section id="sidebarThemeMenu" class="sidebar-theme-menu" aria-label="App background colour" hidden>
+                    <strong class="theme-panel-title">App background</strong>
+                    <div class="theme-preset-grid">
+                        <button type="button" data-theme-choice="phoenix">Phoenix</button>
+                        <button type="button" data-theme-choice="abyss">Abyss</button>
+                        <button type="button" data-theme-choice="light-blue">Light Blue</button>
+                        <button type="button" data-theme-choice="dark">Dark</button>
+                        <button type="button" data-theme-choice="light">Light</button>
+                        <button type="button" data-theme-choice="system">System</button>
+                    </div>
+                    <button type="button" class="custom-theme-toggle" data-theme-choice="custom">Custom colour</button>
+                    <div class="custom-theme-controls" hidden>
+                        <label class="custom-color-row">Choose a colour<input type="color" data-custom-hue value="#bc2f35" aria-label="Choose a custom app background colour"></label>
+                        <label class="shade-row">Shade<input type="range" data-custom-shade min="0" max="100" value="70" aria-label="Choose background shade"></label>
+                        <div class="shade-endpoints"><span>Light</span><span>Dark</span></div>
+                    </div>
+                </section>
                 </div>
 
                 <div>

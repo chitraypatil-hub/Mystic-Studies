@@ -6,6 +6,7 @@ import {EXAMPLE_PROMPTS_BY_MODE, WORKSPACE_EXAMPLES, makeProjectFiles, planProdu
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 const studioModule = readFileSync(new URL("./aethra-studio.js", import.meta.url), "utf8");
 const appScript = readFileSync(new URL("./script.js", import.meta.url), "utf8");
+const stylesheet = readFileSync(new URL("./style.css", import.meta.url), "utf8");
 
 test("each studio mode example produces a valid, mode-specific project response", () => {
     assert.deepEqual(Object.keys(EXAMPLE_PROMPTS_BY_MODE).sort(), ["Anime Studio", "Game Studio"]);
@@ -89,4 +90,13 @@ test("anime coach encourages with actionable notes and recording accepts voice a
     assert.match(studioModule, /updateVoiceLipSync/);
     assert.match(studioModule, /video\/mp4/);
     assert.match(studioModule, /aethra-scene-recording\.\$\{extension\}/);
+});
+
+test("the app icon opens the theme picker and studio panels have responsive space", () => {
+    assert.ok(html.includes('class="small-logo sidebar-theme-trigger"'));
+    assert.ok(html.includes('id="sidebarThemeMenu"'));
+    assert.match(appScript, /sidebarThemeMenu/);
+    assert.match(stylesheet, /\.sidebar-theme-menu\[hidden\]/);
+    assert.match(stylesheet, /\.aethra-studio-app-page \.aethra-studio-dock \{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+    assert.match(stylesheet, /max-width:1180px[^}]*repeat\(2,minmax\(0,1fr\)\)/s);
 });

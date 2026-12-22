@@ -2878,6 +2878,30 @@ themeMedia?.addEventListener?.("change", () => {
     if (activeThemeChoice === "system") setThemeChoice("system", false);
 });
 
+const sidebarThemeTrigger = document.querySelector(".sidebar-theme-trigger");
+const sidebarThemeMenu = document.getElementById("sidebarThemeMenu");
+sidebarThemeTrigger?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = sidebarThemeMenu?.hidden ?? true;
+    document.querySelectorAll(".account-menu").forEach((menu) => { menu.hidden = true; });
+    document.querySelectorAll(".account-menu-trigger").forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+    if (sidebarThemeMenu) sidebarThemeMenu.hidden = !open;
+    sidebarThemeTrigger.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", (event) => {
+    if (event.target.closest(".sidebar-theme-anchor")) return;
+    if (sidebarThemeMenu && !sidebarThemeMenu.hidden) sidebarThemeMenu.hidden = true;
+    sidebarThemeTrigger?.setAttribute("aria-expanded", "false");
+});
+sidebarThemeMenu?.addEventListener("click", (event) => event.stopPropagation());
+sidebarThemeMenu?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        sidebarThemeMenu.hidden = true;
+        sidebarThemeTrigger?.setAttribute("aria-expanded", "false");
+        sidebarThemeTrigger?.focus();
+    }
+});
+
 const accountMenuTriggers = document.querySelectorAll(".account-menu-trigger");
 const accountMenus = document.querySelectorAll(".account-menu");
 accountMenuTriggers.forEach((trigger) => {

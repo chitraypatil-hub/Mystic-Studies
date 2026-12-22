@@ -3897,6 +3897,42 @@ body.media-viewer-open { overflow:hidden; }
 .aethra-studio-example-picker select { min-width:0; min-height:29px; border:1px solid rgba(161,103,244,.34); border-radius:7px; padding:0 7px; color:#f7efff; background:#121021; font:inherit; font-size:10px; }
 .aethra-studio-example-picker button { min-height:29px; border:1px solid rgba(183,112,255,.45); border-radius:7px; padding:0 9px; color:#fff; background:linear-gradient(120deg,rgba(120,51,213,.62),rgba(45,22,82,.76)); cursor:pointer; font-size:10px; font-weight:750; }
 
+/* Keep theme changes available from the top-left app emblem. */
+.sidebar-theme-anchor { position:relative; flex:none; }
+.sidebar .sidebar-theme-trigger { display:grid; width:52px; height:52px; min-width:52px; place-items:center; margin:0; padding:2px; cursor:pointer; }
+.sidebar-theme-trigger:focus-visible { outline:2px solid var(--light-gold); outline-offset:3px; }
+.sidebar-theme-menu { position:absolute; z-index:2500; top:0; left:calc(100% + 14px); display:grid; width:min(310px,calc(100vw - 100px)); max-height:min(78vh,540px); gap:9px; overflow:auto; padding:13px; border:1px solid rgba(174,119,255,.52); border-radius:14px; color:#f5edff; background:#171020; box-shadow:0 18px 55px rgba(0,0,0,.52),0 0 20px rgba(142,69,255,.15); }
+.sidebar-theme-menu[hidden] { display:none!important; }
+.sidebar-theme-menu > strong { font-size:14px; }
+.sidebar-theme-menu .theme-preset-grid button,.sidebar-theme-menu .custom-theme-toggle { min-height:36px; border:1px solid rgba(174,119,255,.3); border-radius:8px; color:inherit; background:rgba(255,255,255,.06); cursor:pointer; }
+.sidebar-theme-menu .theme-preset-grid button.is-selected { border-color:var(--light-gold); box-shadow:0 0 12px rgba(174,119,255,.22); }
+.sidebar-theme-menu .custom-theme-toggle { width:100%; padding:8px; }
+.sidebar-theme-menu .custom-theme-controls { color:var(--light-text); }
+.account-menu .account-theme-panel { display:none!important; }
+
+/* Give each editor area room and keep the four work panels in one dock row. */
+.aethra-studio-app-page.active-page { min-width:0; min-height:0; height:100%; overflow:hidden; }
+.aethra-studio-app-page .aethra-studio-screen.is-active { min-height:0; }
+.aethra-studio-app-page .aethra-studio-top-tabs { display:none!important; }
+.aethra-studio-app-page .aethra-studio-workspace { flex:1 1 0; min-height:280px; }
+.aethra-studio-app-page .aethra-studio-dock { flex:0 0 clamp(190px,25vh,250px); height:clamp(190px,25vh,250px); min-height:0!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:10px; overflow:hidden; }
+.aethra-studio-app-page .aethra-studio-dock-panel { min-width:0; min-height:0; max-height:100%; overflow:auto; padding:clamp(9px,.9vw,15px); }
+.aethra-studio-app-page .aethra-studio-dock-panel > header strong { font-size:clamp(12px,.9vw,15px); }
+.aethra-studio-app-page .aethra-studio-dock-buttons button { min-height:34px; padding:0 9px; font-size:clamp(10px,.68vw,12px); }
+.aethra-studio-app-page .aethra-studio-scene-sidebar { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+@media (max-width:1180px) and (min-width:761px) {
+  .aethra-studio-app-page .aethra-studio-dock { grid-template-columns:repeat(2,minmax(0,1fr))!important; height:clamp(230px,30vh,300px); flex-basis:clamp(230px,30vh,300px); }
+  .aethra-studio-app-page .aethra-studio-dock-panel { padding:8px; }
+}
+@media (max-height:720px) and (min-width:761px) {
+  .aethra-studio-app-page .aethra-studio-header { min-height:52px; }
+  .aethra-studio-app-page .aethra-studio-workspace { min-height:220px; }
+  .aethra-studio-app-page .aethra-studio-dock { height:160px; flex-basis:160px; }
+}
+@media (max-width:760px) {
+  .sidebar-theme-menu { position:fixed; top:74px; left:12px; width:min(310px,calc(100vw - 24px)); }
+}
+
 /* Separate Creator Hub and dedicated Game/Anime workspaces. */
 .aethra-creator-hub-page.active-page { display:flex; min-width:0; min-height:0; height:100%; overflow:hidden; padding:0; }
 .aethra-creator-hub-page #aethraCreatorPanel { position:relative; inset:auto; width:100%; min-width:0; min-height:0; flex:1; border-radius:0; }
