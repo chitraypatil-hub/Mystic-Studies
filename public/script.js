@@ -70,7 +70,6 @@ const appScreen = document.getElementById("appScreen");
 
 const emailInput = document.getElementById("emailInput");
 const passwordInput = document.getElementById("passwordInput");
-const nameInput = document.getElementById("nameInput");
 
 const loginButton = document.getElementById("loginButton");
 const signupButton = document.getElementById("signupButton");

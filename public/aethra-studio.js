@@ -1,4 +1,4 @@
-import { EXAMPLE_PROMPTS, makeProjectFiles, planProduction } from "./aethra-production-planner.mjs";
+import { EXAMPLE_PROMPTS_BY_MODE, WORKSPACE_EXAMPLES, makeProjectFiles, planProduction } from "./aethra-production-planner.mjs";
 
 const MAX_STUDIO_ACTIONS = 20;
 
@@ -189,6 +189,8 @@ export function createAethraStudioWorkspace({
         if (duration) duration.disabled = !isAnime;
         const notes = document.getElementById("aethraProductionDirectorNotes");
         if (notes) notes.hidden = true;
+        const exampleButton = document.getElementById("aethraProductionExample");
+        if (exampleButton) exampleButton.textContent = `Load ${currentMode} example`;
         try {
             const saved = localStorage.getItem(`aethra-production-${currentMode.toLowerCase().replace(/\s+/g, "-")}`);
             productionPlan = saved ? JSON.parse(saved) : null;
@@ -979,7 +981,17 @@ export function createAethraStudioWorkspace({
     });
     document.getElementById("aethraProductionExample")?.addEventListener("click", () => {
         const prompt = document.getElementById("aethraProductionPrompt");
-        if (prompt) prompt.value = EXAMPLE_PROMPTS[Math.floor(Math.random() * EXAMPLE_PROMPTS.length)];
+        const examples = EXAMPLE_PROMPTS_BY_MODE[currentMode] || EXAMPLE_PROMPTS_BY_MODE["Game Studio"];
+        if (prompt) prompt.value = examples[Math.floor(Math.random() * examples.length)];
+    });
+    document.getElementById("aethraStudioLoadExample")?.addEventListener("click", () => {
+        const workspace = document.getElementById("aethraStudioExampleSelect")?.value || "Scene";
+        const example = WORKSPACE_EXAMPLES.find((item) => item.workspace === workspace);
+        if (!example) return;
+        setWorkspace("Conversation");
+        chatInput.value = example.prompt;
+        chatInput.focus();
+        setStatus(`${example.title} example loaded. Review it, then press Send to ask the configured provider.`);
     });
     document.getElementById("aethraProductionGenerate")?.addEventListener("click", generateProductionPlan);
     document.getElementById("aethraProductionSave")?.addEventListener("click", downloadProductionFiles);

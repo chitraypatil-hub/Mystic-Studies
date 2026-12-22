@@ -930,6 +930,19 @@
                                             <div id="aethraStudioChatLog" class="aethra-creator-chat-log aethra-studio-chat-log" role="log" aria-live="polite">
                                                 <div class="aethra-creator-chat-message assistant"><strong>AETHRA</strong><p>Describe the world or character you want. I can create supported scene objects and animations, and help draft sound and lip-sync code.</p></div>
                                             </div>
+                                            <div class="aethra-studio-example-picker">
+                                                <label for="aethraStudioExampleSelect">Workspace prompt example</label>
+                                                <select id="aethraStudioExampleSelect" aria-label="Choose an example prompt by workspace">
+                                                    <option value="Scene">Scene and 3D Viewport</option>
+                                                    <option value="Mesh Creator">Mesh Creator</option>
+                                                    <option value="Rigging">Character Rigging</option>
+                                                    <option value="Animation">Animation</option>
+                                                    <option value="Assets">Asset Library</option>
+                                                    <option value="Viewer">Model Viewer</option>
+                                                    <option value="Conversation">Studio Conversation</option>
+                                                </select>
+                                                <button id="aethraStudioLoadExample" type="button">Load example</button>
+                                            </div>
                                             <div class="aethra-studio-code-panel">
                                                 <div><strong>Code guidance</strong><button id="aethraStudioCopyCode" type="button" disabled>Copy</button></div>
                                                 <pre id="aethraStudioCode">Generated code guidance will appear here. It is never executed automatically.</pre>

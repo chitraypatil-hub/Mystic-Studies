@@ -1,15 +1,18 @@
 # AETHRA Studio layout QA
 
-**final result: blocked**
+**final result: blocked for visual review**
 
-## Requested layout
+## Implemented
 
-- Supplied visual: dark violet AETHRA Creator Studio with a full editor, tool rail, viewport, properties and assets, and a production dock.
-- Current implementation: Game Studio and Anime Studio have separate admin navigation entries and enter the shared editor in the matching isolated mode. Creator Hub has a separate navigation icon. The editor occupies the main app workspace rather than the Creator Mode dialog.
-- Responsive CSS uses the app viewport and compact laptop breakpoints.
+- Creator Hub, Game Studio, and Anime Studio have distinct admin-only app navigation entries.
+- The Studio editor is relocated from the Creator Mode dialog into its own full-workspace app page.
+- Game and Anime modes retain separate scene visibility, chat histories, and production plans.
+- The conversation panel includes mode/tool-specific example prompts; the production director loads examples for the active mode.
+- A Codespaces dev container forwards the local app port. GitHub Actions checks pull requests and can deploy `main` to Firebase Hosting when its service-account secret is configured.
 
 ## Verification
 
-- JavaScript syntax checks passed for `public/script.js` and `public/aethra-studio.js`.
-- Mirrored root entry files are synchronized with the `public` files.
-- Rendered screenshot and control interaction checks remain unavailable because the browser access host is unavailable. Layout fit, clipping, and console behavior have not been visually verified.
+- `npm run check` passed.
+- `npm test` passed all local companion, production planner, example coverage, DOM-ID, and workspace mapping checks.
+- AETHRA's configured remote provider was not called. Provider credentials and an authenticated browser session are not available in this workspace.
+- Rendered screenshots and mouse/keyboard checks remain unavailable because no browser surface is connected. Laptop sizing, clipping, and console behavior still need a visual review.

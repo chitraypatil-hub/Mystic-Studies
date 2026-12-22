@@ -109,8 +109,25 @@ export function makeProjectFiles(plan) {
     ];
 }
 
-export const EXAMPLE_PROMPTS = [
-    "A young mapmaker finds a buried observatory, follows a moving constellation across the valley, and must choose whether to guide her village through a storm or protect the secret alone.",
-    "A small skyship crew crosses a frozen sea to deliver medicine, discovers a lighthouse that appears only at night, and works together to bring its lost keeper home.",
-    "A quiet mechanic enters a citywide robotics contest, befriends a rival team, and uncovers why the old train station has started sending messages from the future."
+export const EXAMPLE_PROMPTS_BY_MODE = {
+    "Game Studio": [
+        "Build a cozy exploration game where a young mapmaker follows a moving constellation through a foggy valley, meets a helpful village guide, and discovers a safe route before the storm arrives.",
+        "Create a small skyship adventure level where the crew delivers medicine across a frozen sea, explores a lighthouse at night, and brings its lost keeper home."
+    ],
+    "Anime Studio": [
+        "A young mapmaker finds a buried observatory, follows a moving constellation across the valley, and must choose whether to guide her village through a storm or protect the secret alone.",
+        "A quiet mechanic enters a citywide robotics contest, befriends a rival team, and uncovers why the old train station has started sending messages from the future."
+    ]
+};
+
+export const EXAMPLE_PROMPTS = Object.values(EXAMPLE_PROMPTS_BY_MODE).flat();
+
+export const WORKSPACE_EXAMPLES = [
+    {workspace: "Scene", title: "Build a scene", prompt: "Create a floating island, two trees, and a character named Mira. Set the weather to fog and the time to night."},
+    {workspace: "Mesh Creator", title: "Create and position a mesh", prompt: "Create a blue sphere named Crystal Core, scale it up, and place it at x 1, y 1, z 0."},
+    {workspace: "Rigging", title: "Prepare a character", prompt: "Create a character named Tavi and prepare it for a simple wave reaction."},
+    {workspace: "Animation", title: "Animate a character", prompt: "Create a character named Kira and make the character wave, then walk."},
+    {workspace: "Assets", title: "Fill the asset library", prompt: "Create a tree named Cedar and a sword named Dawn Blade so I can find them in the asset library."},
+    {workspace: "Viewer", title: "Inspect a model", prompt: "I am importing a character model. Explain which mesh, vertex, material, skeleton, animation clip, and dimension details I should inspect before exporting it."},
+    {workspace: "Conversation", title: "Ask for a safe scene update", prompt: "Create one small stone house beside a tree. Keep the scene readable and tell me which objects you added."}
 ];

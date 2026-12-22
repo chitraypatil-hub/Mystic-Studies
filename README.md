@@ -16,6 +16,7 @@ Open the forwarded port 4173 to use the local app. Edit the app in `public/`; Fi
 
 ```sh
 npm run check
+npm test
 ```
 
 ## Configure live deployment

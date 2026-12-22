@@ -1,7 +1,8 @@
 {
   "scripts": {
     "start": "node aethra-local-companion.js",
-    "check": "node --check public/script.js && node --check public/aethra-studio.js && node --check public/aethra-production-planner.mjs"
+    "check": "node --check public/script.js && node --check public/aethra-studio.js && node --check public/aethra-production-planner.mjs && node --check aethra-local-companion.js",
+    "test": "node --test aethra-local-companion.test.js public/aethra-production-planner.test.mjs public/aethra-studio-structure.test.mjs"
   },
   "devDependencies": {
     "supabase": "^3.7.0"

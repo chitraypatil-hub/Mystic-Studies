@@ -3891,3 +3891,8 @@ body.media-viewer-open { overflow:hidden; }
   .aethra-studio-app-page .aethra-studio-dock { min-height:132px; grid-template-columns:repeat(4,minmax(0,1fr)); }
   .aethra-studio-app-page .aethra-studio-dock-panel { padding:6px; }
 }
+
+.aethra-studio-example-picker { display:grid; flex:none; grid-template-columns:minmax(0,1fr) auto; gap:5px; padding:6px 7px; border-top:1px solid rgba(154,107,255,.15); }
+.aethra-studio-example-picker label { grid-column:1 / -1; color:#bfaed2; font-size:9px; font-weight:750; }
+.aethra-studio-example-picker select { min-width:0; min-height:29px; border:1px solid rgba(161,103,244,.34); border-radius:7px; padding:0 7px; color:#f7efff; background:#121021; font:inherit; font-size:10px; }
+.aethra-studio-example-picker button { min-height:29px; border:1px solid rgba(183,112,255,.45); border-radius:7px; padding:0 9px; color:#fff; background:linear-gradient(120deg,rgba(120,51,213,.62),rgba(45,22,82,.76)); cursor:pointer; font-size:10px; font-weight:750; }
