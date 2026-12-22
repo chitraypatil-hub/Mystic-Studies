@@ -4525,8 +4525,12 @@ navigationButtons.forEach((button) => {
 ========================================================= */
 
 function showPage(pageId) {
-    if (["gameStudioPage", "animeStudioPage", "creatorHubPage"].includes(pageId) && currentUser?.role !== "admin") {
+    if (["gameStudioPage", "creatorHubPage"].includes(pageId) && currentUser?.role !== "admin") {
         alert("Administrator access is required to open AETHRA Studio.");
+        return;
+    }
+    if (pageId === "animeStudioPage" && !currentUser) {
+        alert("Sign in to open AETHRA Anime Studio.");
         return;
     }
     if (pageId !== "chatPage") chatPage?.classList.remove("is-chat-open");

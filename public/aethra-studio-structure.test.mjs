@@ -109,3 +109,17 @@ test("Creator Mode shows the local start command and asks AETHRA for setup steps
     assert.match(appScript, /http:\/\/localhost:4173/);
     assert.match(stylesheet, /\.aethra-local-source-files label \{[^}]*word-break:normal/);
 });
+
+test("members can open Anime Studio while Game Studio and Creator Hub remain admin-only", () => {
+    const animeNav = html.match(/<button class="nav-button" data-page="animeStudioPage"[^>]*>/)?.[0] || "";
+    const gameNav = html.match(/<button class="nav-button" data-page="gameStudioPage"[^>]*>/)?.[0] || "";
+    const creatorNav = html.match(/<button class="nav-button" data-page="creatorHubPage"[^>]*>/)?.[0] || "";
+    assert.ok(animeNav);
+    assert.doesNotMatch(animeNav, /data-admin-studio|\shidden(?:\s|>)/);
+    assert.match(gameNav, /data-admin-studio="true"/);
+    assert.match(creatorNav, /data-admin-studio="true"/);
+    assert.match(appScript, /\["gameStudioPage", "creatorHubPage"\]/);
+    assert.match(appScript, /pageId === "animeStudioPage" && !currentUser/);
+    assert.match(studioModule, /mode === "Game Studio" && !isAdmin\(\)/);
+    assert.match(studioModule, /isAdmin\(\) \|\| currentMode === "Anime Studio"/);
+});

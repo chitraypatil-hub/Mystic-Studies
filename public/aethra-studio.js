@@ -75,6 +75,7 @@ export function createAethraStudioWorkspace({
     let isOpen = false;
     let requestInProgress = false;
     let currentMode = "Game Studio";
+    function canUseCurrentStudio() { return isAdmin() || currentMode === "Anime Studio"; }
     const studioHistories = {"Game Studio": [], "Anime Studio": []};
     const studioWorkspaces = {"Game Studio": "Scene", "Anime Studio": "Scene"};
     let currentTransform = "position";
@@ -152,6 +153,10 @@ export function createAethraStudioWorkspace({
     }
 
     function setMode(mode) {
+        if (mode === "Game Studio" && !isAdmin()) {
+            setStatus("Game Studio is not available for this account.");
+            return;
+        }
         const previousLayout = document.querySelector(".aethra-studio-screen");
         studioWorkspaces[currentMode] = previousLayout?.dataset.workspace || studioWorkspaces[currentMode];
         currentMode = mode === "Anime Studio" ? "Anime Studio" : "Game Studio";
@@ -290,7 +295,7 @@ export function createAethraStudioWorkspace({
     }
 
     async function askDirectorNotes() {
-        if (!productionPlan || !isAdmin()) return;
+        if (!productionPlan || !canUseCurrentStudio()) return;
         const button = document.getElementById("aethraProductionAethra");
         const output = document.getElementById("aethraProductionDirectorNotes");
         if (!button || !output) return;
@@ -738,7 +743,7 @@ export function createAethraStudioWorkspace({
     }
 
     async function sendMessage() {
-        if (requestInProgress || !isAdmin()) return;
+        if (requestInProgress || !canUseCurrentStudio()) return;
         const message = chatInput.value.trim();
         if (!message) return;
         appendMessage(chatLog, "user", message);
@@ -1214,8 +1219,8 @@ export function createAethraStudioWorkspace({
         setMode,
         getMode() { return currentMode; },
         open() {
-            if (!isAdmin()) {
-                setStatus("Administrator access is required.");
+            if (!canUseCurrentStudio()) {
+                setStatus("Sign in to open AETHRA Anime Studio.");
                 return;
             }
             if (!engine && !createScene()) return;
